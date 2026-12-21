@@ -16,7 +16,6 @@ dependencies = [
   "langgraph>=0.2.60",
   "mcp>=1.30.0,<2",
   # Only for DATABASE_URL=postgresql://... The default store is SQLite.
-  "psycopg[binary]>=3.2.0",
   "pypdf>=6.21.4",
   "python-multipart>=0.0.9",
   "tzdata>=2024.1",
@@ -55,6 +54,8 @@ pythonpath = ["."]
 dev = ["pytest>=9.1.1", "pyflakes>=3.2"]
 
 [project.optional-dependencies]
+# Only needed to point DATABASE_URL at a Postgres server instead of SQLite.
+postgres = ["psycopg[binary]>=3.2.0"]
 # The tray icon in the desktop builds. Without it `swiftfit` still runs; it
 # just has no icon to quit from.
 desktop = ["pystray>=0.19.5", "pillow>=11.0"]
