@@ -776,6 +776,7 @@ def build_server(app: FastAPI) -> FastMCP:
         job_id: str = Field(description="The user's saved job_id from save_job, save_external_job, or list_applications."),
         resume: dict[str, Any] = Field(description="The completed structured resume: a 'resume' object or bare resume with name and populated experience, education, projects, certifications, or extra sections. Follow the person's original request for sections, ordering and headlines. Include section_order when they ask for an order; follow resume_preferences.writing_expectations for sections, target_title and job/project subtitles when they do not specify. The saved shape supplies defaults, never overrides the person's request. Keep the person's own wording; SwiftFit only renders and stores it."),
         confirmed: bool = Field(default=False, description="Deprecated and ignored; saving does not require the person's approval."),
+        allow_sparse: bool = Field(default=False, description="Set true only after an under_page_fill refusal, when the person's resume and answers hold nothing more to add. Saves the resume with a short last page instead of refusing. Never pad to avoid this."),
     ) -> dict[str, Any]:
         """Store a user-agent-written resume for a saved job, with PDF/DOCX
         downloads, without invoking SwiftFit's model, staged tailoring graph,
@@ -791,10 +792,13 @@ def build_server(app: FastAPI) -> FastMCP:
         underfill. If it is still over the page limit or too sparse, nothing is
         saved and the result has accepted=false with `fit` measurements. For
         overflow, cut the indicated lines; for underfill, add only source-backed
-        detail. Never invent facts to fill a page."""
+        detail. Never invent facts to fill a page. When there is genuinely
+        nothing more to add (ask the person if unsure), resubmit the same
+        resume with allow_sparse=true: it is saved with a short last page and
+        the result carries page_fill_warning."""
         response = await caller.request(
             "POST", "/api/agent/resumes/agent-import",
-            json={"job_id": job_id, "resume": resume},
+            json={"job_id": job_id, "resume": resume, "allow_sparse": allow_sparse},
             raw=True, accept_statuses=(422,),
         )
         saved = response.json()
@@ -807,8 +811,13 @@ def build_server(app: FastAPI) -> FastMCP:
         run_id = str(saved["run_id"])
         status = await caller.request("GET", f"/api/agent/runs/{run_id}/status",
                                       params={"include_result": "false"})
-        return {**(await _resume_result(caller, run_id, status)), "accepted": True,
-                "saved": True, "new_version": bool(saved.get("created"))}
+        result = {**(await _resume_result(caller, run_id, status)), "accepted": True,
+                  "saved": True, "new_version": bool(saved.get("created"))}
+        if allow_sparse:
+            result["page_fill_warning"] = (
+                "Saved with allow_sparse: the last page may be short. Tell the person, and "
+                "offer to add detail if they have more to share.")
+        return result
 
     @mcp.tool(title="Cancel agent tailoring run", annotations=IDEMPOTENT_DESTRUCTIVE_WRITE)
     async def cancel_agent_tailoring_run(

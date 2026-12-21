@@ -45,6 +45,9 @@ class AgentResumeImport(BaseModel):
     #: Deprecated and ignored: saving no longer waits for the person's approval.
     #: Still accepted so agents written against the older contract keep working.
     confirmed: bool = False
+    #: Save even when the last page is under the density floor. For a person
+    #: whose resume and answers hold nothing more to add; never a padding licence.
+    allow_sparse: bool = False
 
 
 class ExternalJobStart(BaseModel):
@@ -290,7 +293,8 @@ def import_agent_resume(
     """
     from app.services.resumes.agent_import import save_agent_authored_resume
 
-    run_id, created = save_agent_authored_resume(db, user, payload.job_id, payload.resume)
+    run_id, created = save_agent_authored_resume(db, user, payload.job_id, payload.resume,
+                                                 allow_sparse=payload.allow_sparse)
     return {"run_id": run_id, "job_id": payload.job_id, "saved": True,
             "created": created, "status": "completed"}
 

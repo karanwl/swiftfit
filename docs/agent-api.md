@@ -113,7 +113,7 @@ curl -s -X POST http://localhost:8000/api/v1/tools/save_external_job \
 ## Two ways to tailor
 
 - **SwiftFit's staged process** (`start_agent_tailoring`). Each call returns the current stage's prompt; your agent answers it with `submit_agent_tailoring_stage` until the run completes. SwiftFit validates every answer and sends back anything that breaks a rule. A stage waits about 10 minutes between reads; `extend_agent_tailoring_stage` keeps it open while your agent works, and `get_agent_tailoring_stage` resumes a run from any agent.
-- **Your own instructions** (`get_agent_resume_context` → `save_agent_authored_resume`). One call gives your agent the person's resume, the job and the layout; it writes the whole resume and saves it. SwiftFit accepts it if it fits the page limit and fills its last page. If not, nothing is saved and the result's `fit` measurements say how many lines to cut or add.
+- **Your own instructions** (`get_agent_resume_context` → `save_agent_authored_resume`). One call gives your agent the person's resume, the job and the layout; it writes the whole resume and saves it. SwiftFit accepts it if it fits the page limit and fills its last page. If not, nothing is saved and the result's `fit` measurements say how many lines to cut or add. If the last page is short because the person's resume has nothing more to say, resend it with `"allow_sparse": true`. It is saved as it is, with a `page_fill_warning`. Don't pad a resume to avoid this.
 
 Never pass `allow_backend_fallback: true` unless SwiftFit has a provider set up; `get_account` reports `swiftfit_has_ai`.
 

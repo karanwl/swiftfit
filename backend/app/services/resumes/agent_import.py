@@ -78,7 +78,9 @@ class UnderPageFill(HTTPException):
                 f"Not saved: the final page fills {feedback['last_page_fill_ratio']:.0%} "
                 f"of its usable height; it must fill at least {feedback['minimum_last_page_fill_ratio']:.0%}. "
                 f"Add about {feedback['lines_short']} lines of source-backed content, "
-                "then resubmit. The current resume for this job is unchanged."
+                "then resubmit. If the person's resume and answers hold nothing more to add, "
+                "resubmit unchanged with allow_sparse=true: it is saved with a short last page "
+                "rather than padded. The current resume for this job is unchanged."
             ),
             "fit": feedback,
         })
@@ -114,7 +116,11 @@ def underfill_feedback(normalized: dict[str, Any], verdict: dict[str, Any],
                 section_order=layout.get("section_order") or None,
             )
         ],
-        "how_to_use": "Add only source-backed facts from the person's resume or answers; do not invent claims to fill space. The existing resume was not replaced.",
+        "how_to_use": (
+            "Add only source-backed facts from the person's resume or answers; do not invent claims "
+            "to fill space. If there is nothing more to add (ask the person if unsure), resubmit with "
+            "allow_sparse=true and it is saved as is. The existing resume was not replaced."
+        ),
     }
 
 
@@ -244,12 +250,18 @@ def _check_skills_only_headline(normalized: dict[str, Any]) -> None:
 
 
 def save_agent_authored_resume(
-    db: Session, user: User, job_id: str, document: dict[str, Any],
+    db: Session, user: User, job_id: str, document: dict[str, Any], *, allow_sparse: bool = False,
 ) -> tuple[str, bool]:
     """Import compatible structured content, preserving its words and job owner.
 
     This is document storage, not a model call, graph run, or trial consumption.
     A repeated identical submission returns the already linked version.
+
+    `allow_sparse` accepts a short last page. The density floor exists to stop
+    a writer dropping real content; it must not force one to invent content
+    when the person's source is genuinely thin. Only the agent can know which
+    case it is in, so the first refusal still asks for source-backed detail and
+    the agent opts out explicitly. The verdict stays on the run either way.
     """
     job = db.get(JobRecord, job_id)
     if not job or job.user_id != user.id:
@@ -322,7 +334,7 @@ def save_agent_authored_resume(
     verdict = page_verdict(normalized, resolved, max_pages=budget)
     if verdict.get("measurement") != "rendered":
         raise HTTPException(status_code=422, detail="The resume's page fill could not be measured; nothing was saved.")
-    if verdict.get("under_filled"):
+    if verdict.get("under_filled") and not allow_sparse:
         raise UnderPageFill(underfill_feedback(normalized, verdict, resolved, max_pages=budget))
     args = layout_policy.render_args(resolved)
     # Prove that every download can be generated before replacing the current

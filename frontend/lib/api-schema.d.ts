@@ -1729,6 +1729,11 @@ export interface components {
              * @default false
              */
             confirmed: boolean;
+            /**
+             * Allow Sparse
+             * @default false
+             */
+            allow_sparse: boolean;
         };
         /** AgentRunCreate */
         AgentRunCreate: {

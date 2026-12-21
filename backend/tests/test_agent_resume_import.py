@@ -614,6 +614,25 @@ def test_underfilled_import_is_refused_without_replacing_saved_resume(
         assert db.query(Application).filter_by(user_id=user_id, job_id=job_id).one().tailored_run_id == saved["run_id"]
 
 
+def test_sparse_import_saves_when_agent_opts_out_of_the_density_floor(
+    client, connector, register, db_sessions,
+):
+    """A thin real resume must be savable without padding: the refusal asks for
+    source-backed detail first, and allow_sparse is the explicit way out."""
+    owner, user_id = register("sparse-optout@example.com")
+    job_id = _job(db_sessions, user_id)
+    access = _connect(client, owner)["access_token"]
+    refused = _call(client, access, "save_agent_authored_resume", job_id=job_id, resume=SPARSE_RESUME)
+    assert refused["accepted"] is False and "allow_sparse" in refused["message"]
+    saved = _call(client, access, "save_agent_authored_resume", job_id=job_id,
+                  resume=SPARSE_RESUME, allow_sparse=True)
+    assert saved["accepted"] is True and saved["saved"] is True
+    assert "page_fill_warning" in saved
+    result = client.get(f"/api/agent/runs/{saved['run_id']}/status", headers=owner).json()["result"]
+    assert result["under_filled"] is True  # the honest verdict is kept, not hidden
+    assert _pdf_pages(client, owner, saved["run_id"]) == 1
+
+
 def test_resume_needing_tighter_typography_is_fitted_and_accepted(
     client, connector, register, db_sessions,
 ):
