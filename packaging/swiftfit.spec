@@ -8,6 +8,7 @@
 # installers wrap): dist/SwiftFit/ on Windows and Linux, dist/SwiftFit.app on
 # macOS.
 
+import re
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from PyInstaller.utils.hooks import collect_all, collect_submodules
 ROOT = Path(SPECPATH).resolve().parent
 BACKEND = ROOT / "backend"
 UI = ROOT / "frontend" / "out"
+VERSION = re.search(r'__version__ = "([^"]+)"', (BACKEND / "app" / "version.py").read_text()).group(1)
 if not (UI / "index.html").is_file():
     raise SystemExit("Build the UI first: cd frontend && npm ci && npm run build")
 
@@ -78,7 +80,8 @@ if sys.platform == "darwin":
         icon=str(icon) if icon.exists() else None,
         bundle_identifier="org.swiftfit.desktop",
         info_plist={
-            "CFBundleShortVersionString": "1.1.0",
+            "CFBundleShortVersionString": VERSION,
+            "CFBundleVersion": VERSION,
             # A menu-bar app: no Dock icon, the tray is the interface.
             "LSUIElement": True,
             "NSHighResolutionCapable": True,

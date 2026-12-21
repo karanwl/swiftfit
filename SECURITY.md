@@ -11,7 +11,7 @@ SwiftFit is a single-user app with **no login**. Anyone who can send it requests
 - **Saved API keys are encrypted at rest** with a key generated on first run and stored in `secrets.env` (mode 600) in your data folder. They are never sent back to the browser.
 - **The assistant connector uses OAuth.** An MCP host has to be approved in your browser, and each connection's access can be limited or revoked in Settings.
 
-What leaves your computer: requests to the AI provider you configured (your resume and the job description, to write the tailored resume), and fetches of job-posting links you paste. Nothing else. There is no telemetry.
+What leaves your computer: requests to the AI provider you configured (your resume and the job description, to write the tailored resume), fetches of job-posting links you paste, and an update check: a plain request for GitHub's public "latest release" page every few hours, carrying no data about you (turn it off in Settings → Updates or with `SWIFTFIT_UPDATE_CHECK=0`). Nothing else. There is no telemetry.
 
 What this does not protect against: other software or other users on the same computer. Anyone who can run programs as you, or read your data folder, can read your data.
 

@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { STEP_COPY, useOnboardingStatus, type StepId } from "@/lib/onboarding";
 import { dismissSetupReminder, useSetupReminderDismissed } from "@/lib/setup-nudge";
+import { dismissUpdate, useAppVersion, useDismissedUpdate } from "@/lib/app-version";
 import type { Route } from "next";
 import { Button } from "@/components/ui/primitives";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -86,6 +87,39 @@ export function SetupBanner() {
         type="button"
         onClick={dismiss}
         aria-label="Dismiss the setup reminder"
+        title="Dismiss"
+        className="hit-target -my-1 -mr-2 flex size-6 shrink-0 items-center justify-center text-pen/70 transition-colors duration-(--duration-fast) ease-(--ease-out-quart) hover:text-pen"
+      >
+        <CloseIcon size={14} />
+      </button>
+    </div>
+  );
+}
+
+
+export function UpdateBanner() {
+  const { data } = useAppVersion();
+  const dismissed = useDismissedUpdate();
+  if (!data?.update_available || !data.latest || dismissed === data.latest) return null;
+  const latest = data.latest;
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-pen-border bg-pen-soft px-4 py-1.5 text-center text-meta text-pen">
+      <span>
+        SwiftFit <span className="measured">{latest}</span> is available. You have{" "}
+        <span className="measured">{data.current}</span>.
+      </span>
+      <a
+        href={data.url}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-block py-1 font-medium underline underline-offset-2"
+      >
+        Download
+      </a>
+      <button
+        type="button"
+        onClick={() => dismissUpdate(latest)}
+        aria-label="Dismiss the update notice"
         title="Dismiss"
         className="hit-target -my-1 -mr-2 flex size-6 shrink-0 items-center justify-center text-pen/70 transition-colors duration-(--duration-fast) ease-(--ease-out-quart) hover:text-pen"
       >
@@ -190,6 +224,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
 
+      <UpdateBanner />
       <SetupBanner />
 
 

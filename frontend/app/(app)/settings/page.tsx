@@ -7,6 +7,7 @@ import { AiProviderSettings } from "@/components/settings/ai-provider";
 import { ResumeShapeSettings } from "@/components/settings/resume-shape";
 import { ResumeCard } from "@/components/settings/resume-card";
 import { DataExportSettings } from "@/components/settings/data-export";
+import { UpdateSettings } from "@/components/settings/updates";
 import { TailoringPromptSettings } from "@/components/settings/tailoring-prompt";
 import { Section } from "@/components/ui/layout";
 import styles from "./settings.module.css";
@@ -18,6 +19,7 @@ const sections = [
   { id: "tailoring", label: "Tailoring", detail: "How resumes are written" },
   { id: "assistants", label: "AI assistants", detail: "MCP and API keys" },
   { id: "data", label: "Your data", detail: "Download everything" },
+  { id: "updates", label: "Updates", detail: "Version and new releases" },
 ] as const;
 
 const SECTION_IDS = sections.map((section) => section.id);
@@ -84,6 +86,10 @@ export default function SettingsPage() {
 
           <SettingsGroup id="data" title="Your data" description="Take your job search with you">
             <DataExportSettings />
+          </SettingsGroup>
+
+          <SettingsGroup id="updates" title="Updates" description="Which version you have, and new releases">
+            <UpdateSettings />
           </SettingsGroup>
         </div>
       </div>

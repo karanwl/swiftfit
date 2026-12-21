@@ -11,6 +11,8 @@ os.environ.setdefault("FRONTEND_ORIGINS", "http://localhost:3000")
 # TestClient sends `Host: testserver`; the local guard must count it as local.
 os.environ.setdefault("SWIFTFIT_ALLOWED_HOSTS", "testserver")
 os.environ.setdefault("SWIFTFIT_SERVE_UI", "0")
+# No test may reach GitHub. tests/test_updates.py lifts this and stubs the fetch.
+os.environ.setdefault("SWIFTFIT_UPDATE_CHECK", "0")
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

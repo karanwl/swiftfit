@@ -35,6 +35,8 @@ Open it. SwiftFit starts, opens in your browser, and puts an icon in your menu b
 - **Windows:** if SmartScreen appears, click **More info**, then **Run anyway**.
 - **Linux:** make the file executable (`chmod +x SwiftFit-*.AppImage`), then run it.
 
+**Updating.** When a new version comes out, SwiftFit shows a notice with a download link. Install the new version over the old one, and your data stays. SwiftFit checks GitHub for releases at most every few hours and sends nothing about you. Turn the check off in **Settings → Updates**, or set `SWIFTFIT_UPDATE_CHECK=0`.
+
 ### Docker
 
 ```sh
@@ -119,6 +121,8 @@ Nothing needs configuring. The optional settings are listed in [.env.example](.e
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+**Releasing:** push a tag such as `v1.2.3`. GitHub Actions writes that version into the app, builds the four installers, starts each one to check it works, and publishes the release only if they all pass. The version is kept in one place, `backend/app/version.py`.
 
 ## License
 

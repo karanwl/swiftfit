@@ -65,7 +65,8 @@ browser ──► http://localhost:8000 ──► FastAPI (backend/app/main.py)
 ## Packaging
 
 - `Dockerfile` and `docker-compose.yml`: one container, the port published on `127.0.0.1`.
-- `packaging/swiftfit.spec`: PyInstaller one-folder build containing Python, the app, the UI and the migrations. `.github/workflows/release.yml` turns it into a `.dmg`, an Inno Setup `.exe` (`packaging/swiftfit.iss`) and an AppImage (`packaging/build-appimage.sh`).
+- `packaging/swiftfit.spec`: PyInstaller one-folder build containing Python, the app, the UI and the migrations. `.github/workflows/release.yml` turns it into a `.dmg`, an Inno Setup `.exe` (`packaging/swiftfit.iss`) and an AppImage (`packaging/build-appimage.sh`). On a `v*` tag it stamps the version into `backend/app/version.py` (the single source), smoke-tests each built app (`packaging/smoke_test.py`) and publishes the release only if all four pass.
+- `app/services/updates.py` + `app/api/app_info.py`: the update notice. Reads GitHub's latest release (cached 6h, failures quiet), compared with `app/version.py`; off via Settings or `SWIFTFIT_UPDATE_CHECK=0`. The app never replaces itself: builds are unsigned.
 
 ## Tests
 

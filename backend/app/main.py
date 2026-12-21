@@ -20,7 +20,7 @@ from app.core.config import get_settings, validate_runtime_settings
 setup_logging()
 validate_runtime_settings()
 
-from app.api import admin_panel, agent, agent_api, ai_settings, assistant_mcp, auth, connect, settings, user_health, workspace  # noqa: E402
+from app.api import admin_panel, agent, agent_api, ai_settings, app_info, assistant_mcp, auth, connect, settings, user_health, workspace  # noqa: E402
 from app.services.runs.scheduler import reap_stale_agent_runs, start_scheduler  # noqa: E402
 
 settings_obj = get_settings()
@@ -39,7 +39,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         stop_inprocess()
 
 
-app = FastAPI(title="SwiftFit", version="1.1.0", lifespan=lifespan)
+app = FastAPI(title="SwiftFit", version=user_health.app_version(), lifespan=lifespan)
 logger = logging.getLogger(__name__)
 
 
@@ -146,7 +146,7 @@ install_error_handlers(app)
 # server that Claude and other hosts connect to. `admin_panel` is where the AI
 # provider keys and model routing are configured. `agent_api` is the same
 # tools over plain HTTP (`/api/v1`) for agents that do not speak MCP.
-ROUTERS = (user_health, auth, settings, ai_settings, workspace, agent, connect, admin_panel, agent_api)
+ROUTERS = (user_health, auth, settings, ai_settings, app_info, workspace, agent, connect, admin_panel, agent_api)
 
 for _router_module in ROUTERS:
     app.include_router(_router_module.router)

@@ -1,6 +1,6 @@
 [project]
 name = "swiftfit"
-version = "1.1.0"
+dynamic = ["version"]
 description = "Self-hosted resume tailoring: your resume, your jobs, your AI key."
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.12"
@@ -62,3 +62,7 @@ desktop = ["pystray>=0.19.5", "pillow>=11.0"]
 
 [project.scripts]
 swiftfit = "app.launcher:main"
+
+[tool.setuptools.dynamic]
+# One place: app/version.py, stamped from the git tag by release builds.
+version = { attr = "app.version.__version__" }

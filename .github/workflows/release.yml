@@ -1,7 +1,12 @@
 name: Release
 
-# Builds the desktop installers when a version tag is pushed (v1.2.3) and
-# attaches them to a draft GitHub release.
+# Tagging is the whole release: push v1.2.3 and this
+#   1. writes 1.2.3 into the source (packaging/stamp_version.py),
+#   2. builds the four installers,
+#   3. starts each built app and checks it (packaging/smoke_test.py),
+#   4. publishes the release, but only if every platform passed.
+# A failed build or smoke test publishes nothing. Installed copies notice the
+# new release through their update check (Settings → Updates).
 #
 # File names carry no version, so the website and README can link to
 # https://github.com/<owner>/swiftfit/releases/latest/download/<file> and
@@ -45,9 +50,18 @@ jobs:
         id: version
         shell: bash
         run: |
-          ref="${GITHUB_REF_NAME#v}"
-          [[ "$ref" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]] || ref="0.0.0-dev"
-          echo "value=$ref" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::Tag $GITHUB_REF_NAME is not a release version like v1.2.3"
+              exit 1
+            fi
+          else
+            version=$(sed -nE 's/^__version__ = "([^"]+)"/\1/p' backend/app/version.py)
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+      - name: Stamp the version
+        run: uv run --no-project python packaging/stamp_version.py "${{ steps.version.outputs.value }}"
       - name: Build the UI
         working-directory: frontend
         env:
@@ -62,6 +76,15 @@ jobs:
           uv sync --frozen --no-dev --extra desktop
           uv run --no-dev --extra desktop --with pyinstaller \
             pyinstaller --noconfirm --distpath ../dist --workpath ../build ../packaging/swiftfit.spec
+      - name: Smoke test the built app
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            macOS)   exe="dist/SwiftFit.app/Contents/MacOS/SwiftFit" ;;
+            Windows) exe="dist/SwiftFit/SwiftFit.exe" ;;
+            *)       exe="dist/SwiftFit/SwiftFit" ;;
+          esac
+          uv run --no-project python packaging/smoke_test.py "$exe" "${{ steps.version.outputs.value }}"
 
       - name: macOS disk image
         if: runner.os == 'macOS'
@@ -118,11 +141,17 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
           merge-multiple: true
+      # Published, not a draft: every build above passed its smoke test.
       - uses: softprops/action-gh-release@v2
         with:
-          draft: true
+          name: SwiftFit ${{ github.ref_name }}
+          draft: false
+          make_latest: "true"
+          body_path: packaging/release-notes.md
+          generate_release_notes: true
           files: artifacts/*
