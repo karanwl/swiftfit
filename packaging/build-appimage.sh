@@ -21,4 +21,4 @@ if [ ! -x "$TOOL" ]; then
   curl -fsSL -o "$TOOL" "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
   chmod +x "$TOOL"
 fi
-ARCH=x86_64 "$TOOL" --appimage-extract-and-run "$APPDIR" "$ROOT/dist/SwiftFit-$VERSION-x86_64.AppImage"
+ARCH=x86_64 "$TOOL" --appimage-extract-and-run "$APPDIR" "$ROOT/dist/SwiftFit-x86_64.AppImage"

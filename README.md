@@ -6,20 +6,22 @@ SwiftFit writes a tailored resume for each job you apply to, using only facts fr
 - **No account and no subscription.** Open it and use it.
 - **Works with your AI assistant.** Claude and other assistants can connect to it over MCP to save jobs and tailor resumes from the chat.
 
+**Download:** [macOS (Apple silicon)](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-mac-arm64.dmg) · [macOS (Intel)](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-mac-intel.dmg) · [Windows](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-Setup.exe) · [Linux](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-x86_64.AppImage)
+
 SPDX-License-Identifier: AGPL-3.0-or-later
 
 ## Install
 
 ### Desktop app (recommended)
 
-Download the installer for your computer from the [Releases](../../releases) page:
+Download the installer for your computer. These links always point at the newest release; older versions are on the [Releases](../../releases) page.
 
-| System | File |
+| System | Download |
 | --- | --- |
-| macOS (Apple silicon) | `SwiftFit-<version>-mac-arm64.dmg` |
-| macOS (Intel) | `SwiftFit-<version>-mac-x64.dmg` |
-| Windows | `SwiftFit-Setup-<version>.exe` |
-| Linux | `SwiftFit-<version>-x86_64.AppImage` |
+| macOS (Apple silicon: M1 and later) | [SwiftFit-mac-arm64.dmg](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-mac-arm64.dmg) |
+| macOS (Intel) | [SwiftFit-mac-intel.dmg](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-mac-intel.dmg) |
+| Windows 10 and 11 | [SwiftFit-Setup.exe](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-Setup.exe) |
+| Linux (x86-64) | [SwiftFit-x86_64.AppImage](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-x86_64.AppImage) |
 
 Open it. SwiftFit starts, opens in your browser, and puts an icon in your menu bar or system tray. Use that icon to reopen or quit it.
 
