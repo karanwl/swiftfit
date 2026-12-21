@@ -2,7 +2,7 @@
 # Wrap the PyInstaller one-folder build (dist/SwiftFit) in an AppImage.
 # Usage: packaging/build-appimage.sh VERSION
 set -euo pipefail
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.1.0}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APPDIR="$ROOT/build/SwiftFit.AppDir"
 rm -rf "$APPDIR"

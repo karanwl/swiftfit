@@ -39,7 +39,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         stop_inprocess()
 
 
-app = FastAPI(title="SwiftFit", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="SwiftFit", version="1.1.0", lifespan=lifespan)
 logger = logging.getLogger(__name__)
 
 

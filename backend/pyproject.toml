@@ -1,6 +1,6 @@
 [project]
 name = "swiftfit"
-version = "1.0.0"
+version = "1.1.0"
 description = "Self-hosted resume tailoring: your resume, your jobs, your AI key."
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.12"

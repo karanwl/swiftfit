@@ -1,11 +1,11 @@
 ; Inno Setup script for the Windows installer. Built in CI after PyInstaller:
-;   iscc /DAppVersion=1.0.0 packaging\swiftfit.iss
+;   iscc /DAppVersion=1.1.0 packaging\swiftfit.iss
 ; Installs per user (no admin prompt) and adds Start menu and optional
 ; desktop shortcuts. Your data stays in %APPDATA%\SwiftFit and is NOT removed
 ; on uninstall.
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.1.0"
 #endif
 
 [Setup]

@@ -78,7 +78,7 @@ if sys.platform == "darwin":
         icon=str(icon) if icon.exists() else None,
         bundle_identifier="org.swiftfit.desktop",
         info_plist={
-            "CFBundleShortVersionString": "1.0.0",
+            "CFBundleShortVersionString": "1.1.0",
             # A menu-bar app: no Dock icon, the tray is the interface.
             "LSUIElement": True,
             "NSHighResolutionCapable": True,
