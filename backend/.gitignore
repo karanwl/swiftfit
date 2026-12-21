@@ -1,0 +1,48 @@
+# Python bytecode.
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging / build
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtualenvs. uv writes .venv/.gitignore containing "*", so .venv already
+# hides itself — this covers the other conventional names and anyone not using uv.
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets. DATABASE_URL, AUTH_SECRET, SECRETS_KEY and the provider API keys all
+# arrive through the environment; a committed .env leaks every one of them.
+.env
+.env.*
+!.env.example
+
+# Test / lint / type-check caches (pytest also self-ignores its directory)
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Local databases — the test suite uses in-memory SQLite, but a stray file
+# database from manual poking should never be committed.
+*.sqlite
+*.sqlite3
+*.db
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# A data folder from running the app inside backend/.
+data/

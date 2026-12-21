@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui
+          path: frontend/out
+
+  smoke:
+    # The whole thing as a user runs it: one process, UI and API on one port.
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui
+          path: frontend/out
+      - run: cd backend && uv sync --frozen --no-dev
+      - name: Start SwiftFit
+        run: |
+          cd backend
+          SWIFTFIT_DATA_DIR="$RUNNER_TEMP/data" uv run --no-dev swiftfit --no-browser --no-tray > "$RUNNER_TEMP/swiftfit.log" 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://localhost:8000/_health && break; sleep 1; done
+      - name: Probe
+        run: |
+          curl -fs http://localhost:8000/_health
+          curl -fs http://localhost:8000/ | grep -qi "<html"
+          curl -fs http://localhost:8000/settings/ | grep -qi "<html"
+          curl -fs http://localhost:8000/api/auth/me | grep -q "local@localhost"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.example' http://localhost:8000/api/auth/me)" = "421"
+      - if: failure()
+        run: cat "$RUNNER_TEMP/swiftfit.log"

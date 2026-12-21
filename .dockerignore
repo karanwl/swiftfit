@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/out
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.egg-info
+**/*.db
+**/*.db-*
+data
+backups
+dist
+build
+.git
+.github

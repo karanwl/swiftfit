@@ -1,0 +1,41 @@
+Alex Morgan
+alex.morgan.test@example.com | +1 416 555 0198 | Toronto, ON | github.com/alexmorgan-test
+
+SUMMARY
+Software engineering graduate and operations coordinator building backend services, automation, and data-driven tools. Experience with Python, FastAPI, PostgreSQL, React, TypeScript, Docker, pytest, and CI.
+
+WORK EXPERIENCE
+Operations Coordinator | Northstar Hardware Logistics | Toronto, ON | October 2024 – February 2026
+- Coordinated 40 daily deliveries for a three-driver team, resolved customer scheduling changes, and reconciled warehouse records.
+- Built a Python and PostgreSQL dispatch dashboard that replaced manual status calls and reduced routing time by 25% across three drivers.
+- Defined acceptance criteria for a workflow rollout, tested the application with dispatchers, and resolved 18 reported defects before launch.
+- Automated recurring Excel reports with Python, saving 45 minutes each workday.
+
+Shift Supervisor | Beacon Security | Toronto, ON | June 2023 – September 2024
+- Managed five-person staffing schedules and coordinated emergency coverage on short notice.
+- Reviewed shift logs and documented incident handoffs for client sites.
+
+PROJECTS
+Job Search Platform | Python, FastAPI, PostgreSQL, React, TypeScript, Docker
+- Built a FastAPI service with PostgreSQL-backed job records, resume uploads, and typed REST endpoints; added pytest coverage for authentication and search filters.
+- Implemented a React and TypeScript job-search interface with accessible filtering and server-side pagination over 20,000 test postings.
+- Containerized the API and database with Docker Compose and added GitHub Actions checks for tests and linting.
+
+RAG Evaluation Harness | Python, pgvector, OpenAI, pytest
+- Built document ingestion, chunking and semantic retrieval with PostgreSQL pgvector and a FastAPI query endpoint.
+- Implemented an evaluation harness that compared retrieval accuracy over 200 labeled queries and raised top-three recall from 71% to 86% through hybrid ranking.
+- Added tests for empty queries, missing documents, and rate-limit retry behavior.
+
+Delivery Route Optimizer | Python, OR-Tools, PostgreSQL
+- Implemented capacity and time-window constraints for vehicle routing over 40 daily stops and persisted route plans to PostgreSQL.
+- Added a dispatcher dashboard showing route changes and proof-of-delivery photos.
+
+EDUCATION
+Bachelor of Computer Applications | Fictional University | 2018 – 2021
+Software Engineering Technology Diploma | Fictional College | 2022 – 2023
+
+SKILLS
+Programming: Python, TypeScript, SQL
+Backend: FastAPI, REST APIs, PostgreSQL, pgvector
+Frontend: React, HTML, CSS
+Testing and tools: pytest, GitHub Actions, Docker, Git

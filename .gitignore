@@ -1,0 +1,12 @@
+# Your data: the database, generated secrets, backups. Never commit it.
+/data/
+/backups/
+
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Desktop build outputs.
+/dist/
+/build/

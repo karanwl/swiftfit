@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+.env*.local
+.env*
+
+# Local Playwright browser downloads (PLAYWRIGHT_BROWSERS_PATH)
+.cache/
+.vercel

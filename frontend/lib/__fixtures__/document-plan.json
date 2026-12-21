@@ -1,0 +1,2769 @@
+[
+  {
+    "name": "full",
+    "why": "every section type at once, including the ones the editor used to drop",
+    "resume": {
+      "name": "Dana Whitfield",
+      "target_title": "Analytics Lead | Python · SQL · Tableau",
+      "contact": [
+        "dana.whitfield@example.com",
+        "(415) 555-0163",
+        "San Francisco, CA"
+      ],
+      "summary": "Analytics lead with **nine years** turning messy operational data into decisions — supply chain and logistics.",
+      "skills": [
+        {
+          "label": "Languages",
+          "items": [
+            "Python",
+            "SQL",
+            "R"
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            "Tableau",
+            "Looker"
+          ]
+        },
+        {
+          "label": "Empty group",
+          "items": []
+        }
+      ],
+      "experience": [
+        {
+          "title": "Senior Data Analyst",
+          "company": "Northwind Logistics",
+          "location": "San Francisco, CA",
+          "subtitle": "Promoted from Analyst II",
+          "dates": "2022 — Present",
+          "bullets": [
+            "Rebuilt carrier scorecards, cutting reconciliation time by **60%**.",
+            "",
+            "Retired 140 manual workbooks."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.S. Statistics",
+          "school": "UC Davis",
+          "location": "Davis, CA",
+          "dates": "2015 - 2019",
+          "bullets": []
+        }
+      ],
+      "certifications": [
+        "AWS Certified Data Analytics — Specialty",
+        "dbt **Analytics** Engineering"
+      ],
+      "projects": {
+        "heading": "Selected Projects",
+        "items": [
+          {
+            "name": "Lanewise",
+            "subtitle": "Open-source freight rate explorer",
+            "dates": "2023",
+            "bullets": [
+              "400 GitHub stars."
+            ]
+          }
+        ]
+      },
+      "extra_sections": [
+        {
+          "title": "Speaking",
+          "items": [
+            {
+              "heading": "Coalesce 2024",
+              "subheading": "Lightning talk",
+              "dates": "Oct 2024",
+              "bullets": [
+                "Ten dbt models."
+              ]
+            }
+          ]
+        }
+      ],
+      "section_order": [
+        "summary",
+        "experience",
+        "skills",
+        "projects",
+        "education",
+        "certifications",
+        "Speaking"
+      ]
+    },
+    "normalized": {
+      "name": "Dana Whitfield",
+      "target_title": "Analytics Lead | Python · SQL · Tableau",
+      "contact": {
+        "email": "dana.whitfield@example.com",
+        "phone": "(415) 555-0163",
+        "location": "San Francisco, CA",
+        "links": []
+      },
+      "summary": "Analytics lead with **nine years** turning messy operational data into decisions — supply chain and logistics.",
+      "skills_section_title": "Technical Skills",
+      "skills": [
+        {
+          "label": "Languages",
+          "items": [
+            "Python",
+            "SQL",
+            "R"
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            "Tableau",
+            "Looker"
+          ]
+        },
+        {
+          "label": "Empty group",
+          "items": []
+        }
+      ],
+      "experience": [
+        {
+          "title": "Senior Data Analyst",
+          "company": "Northwind Logistics",
+          "location": "San Francisco, CA",
+          "dates": "2022 — Present",
+          "subtitle": "Promoted from Analyst II",
+          "bullets": [
+            "Rebuilt carrier scorecards, cutting reconciliation time by **60%**.",
+            "",
+            "Retired 140 manual workbooks."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.S. Statistics",
+          "school": "UC Davis",
+          "location": "Davis, CA",
+          "dates": "2015 - 2019",
+          "bullets": []
+        }
+      ],
+      "certifications": [
+        "AWS Certified Data Analytics — Specialty",
+        "dbt **Analytics** Engineering"
+      ],
+      "additional_sections": [
+        {
+          "heading": "Selected Projects",
+          "items": [
+            {
+              "title": "Lanewise",
+              "subtitle": "Open-source freight rate explorer",
+              "dates": "2023",
+              "bullets": [
+                "400 GitHub stars."
+              ]
+            }
+          ]
+        }
+      ],
+      "extra_sections": [
+        {
+          "key": "extra:speaking",
+          "title": "Speaking",
+          "items": [
+            {
+              "heading": "Coalesce 2024",
+              "subheading": "Lightning talk",
+              "dates": "Oct 2024",
+              "bullets": [
+                "Ten dbt models."
+              ]
+            }
+          ]
+        }
+      ],
+      "section_order_raw": [
+        "summary",
+        "experience",
+        "skills",
+        "projects",
+        "education",
+        "certifications",
+        "Speaking"
+      ]
+    },
+    "section_order": null,
+    "hidden_sections": null,
+    "plan": {
+      "header": {
+        "name": {
+          "text": "Dana Whitfield",
+          "ref": [
+            "name"
+          ],
+          "placeholder": "Your name"
+        },
+        "headline": {
+          "text": "Analytics Lead | Python · SQL · Tableau",
+          "ref": [
+            "target_title"
+          ],
+          "placeholder": "Headline"
+        },
+        "contact": {
+          "text": "dana.whitfield@example.com · (415) 555-0163 · San Francisco, CA",
+          "ref": [
+            "contact"
+          ],
+          "placeholder": "email · phone · city"
+        }
+      },
+      "sections": [
+        {
+          "key": "summary",
+          "title": "Professional Summary",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": null,
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "para",
+                  "runs": [
+                    {
+                      "text": "Analytics lead with ",
+                      "bold": false
+                    },
+                    {
+                      "text": "nine years",
+                      "bold": true
+                    },
+                    {
+                      "text": " turning messy operational data into decisions - supply chain and logistics.",
+                      "bold": false
+                    }
+                  ],
+                  "ref": [
+                    "summary"
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "experience",
+          "title": "Work Experience",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": [
+                "experience",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Senior Data Analyst",
+                      "ref": [
+                        "experience",
+                        0,
+                        "title"
+                      ],
+                      "placeholder": "Title"
+                    },
+                    {
+                      "text": "Northwind Logistics",
+                      "ref": [
+                        "experience",
+                        0,
+                        "company"
+                      ],
+                      "placeholder": "Company"
+                    }
+                  ],
+                  "right": {
+                    "text": "2022 - Present",
+                    "ref": [
+                      "experience",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "San Francisco, CA",
+                      "ref": [
+                        "experience",
+                        0,
+                        "location"
+                      ],
+                      "placeholder": "Location"
+                    },
+                    {
+                      "text": "Promoted from Analyst II",
+                      "ref": [
+                        "experience",
+                        0,
+                        "subtitle"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "experience",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "Rebuilt carrier scorecards, cutting reconciliation time by ",
+                          "bold": false
+                        },
+                        {
+                          "text": "60%",
+                          "bold": true
+                        },
+                        {
+                          "text": ".",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    },
+                    {
+                      "runs": [],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        1
+                      ],
+                      "printable": false
+                    },
+                    {
+                      "runs": [
+                        {
+                          "text": "Retired 140 manual workbooks.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        2
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "skills",
+          "title": "Technical Skills",
+          "title_ref": [
+            "skills_section_title"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "skills",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": true,
+                  "label": {
+                    "text": "Languages",
+                    "ref": [
+                      "skills",
+                      0,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "Python, SQL, R",
+                    "ref": [
+                      "skills",
+                      0,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            },
+            {
+              "ref": [
+                "skills",
+                1
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": true,
+                  "label": {
+                    "text": "",
+                    "ref": [
+                      "skills",
+                      1,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "Tableau, Looker",
+                    "ref": [
+                      "skills",
+                      1,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            },
+            {
+              "ref": [
+                "skills",
+                2
+              ],
+              "printable": false,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": false,
+                  "label": {
+                    "text": "Empty group",
+                    "ref": [
+                      "skills",
+                      2,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "",
+                    "ref": [
+                      "skills",
+                      2,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "projects",
+          "title": "Selected Projects",
+          "title_ref": [
+            "additional_sections",
+            0,
+            "heading"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "additional_sections",
+                0,
+                "items",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Lanewise",
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "title"
+                      ],
+                      "placeholder": "Project"
+                    }
+                  ],
+                  "right": {
+                    "text": "2023",
+                    "ref": [
+                      "additional_sections",
+                      0,
+                      "items",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Open-source freight rate explorer",
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "subtitle"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "additional_sections",
+                    0,
+                    "items",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "400 GitHub stars.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "education",
+          "title": "Education",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": [
+                "education",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "B.S. Statistics",
+                      "ref": [
+                        "education",
+                        0,
+                        "degree"
+                      ],
+                      "placeholder": "Degree"
+                    },
+                    {
+                      "text": "UC Davis",
+                      "ref": [
+                        "education",
+                        0,
+                        "school"
+                      ],
+                      "placeholder": "School"
+                    }
+                  ],
+                  "right": {
+                    "text": "2015 - 2019",
+                    "ref": [
+                      "education",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Davis, CA",
+                      "ref": [
+                        "education",
+                        0,
+                        "location"
+                      ],
+                      "placeholder": "Location"
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "education",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [],
+                  "printable": false
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "certifications",
+          "title": "Certifications",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": null,
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "certifications"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "AWS Certified Data Analytics - Specialty",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "certifications",
+                        0
+                      ],
+                      "printable": true
+                    },
+                    {
+                      "runs": [
+                        {
+                          "text": "dbt ",
+                          "bold": false
+                        },
+                        {
+                          "text": "Analytics",
+                          "bold": true
+                        },
+                        {
+                          "text": " Engineering",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "certifications",
+                        1
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "extra:speaking",
+          "title": "Speaking",
+          "title_ref": [
+            "extra_sections",
+            0,
+            "title"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "extra_sections",
+                0,
+                "items",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Coalesce 2024",
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "heading"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "right": {
+                    "text": "Oct 2024",
+                    "ref": [
+                      "extra_sections",
+                      0,
+                      "items",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Lightning talk",
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "subheading"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "extra_sections",
+                    0,
+                    "items",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "Ten dbt models.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        }
+      ]
+    },
+    "latex_body": "\\begin{center}\n\n{\\LARGE \\textbf{Dana Whitfield}}\n\nAnalytics Lead \\textbar{} Python \\textperiodcentered{} SQL \\textperiodcentered{} Tableau\n\ndana.whitfield@example.com \\textperiodcentered{} (415) 555-0163 \\textperiodcentered{} San Francisco, CA\n\n\\end{center}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries PROFESSIONAL SUMMARY}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\nAnalytics lead with \\textbf{nine years} turning messy operational data into decisions - supply chain and logistics.\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries WORK EXPERIENCE}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Senior Data Analyst - Northwind Logistics} \\hfill 2022 - Present\n\n\\textit{San Francisco, CA - Promoted from Analyst II}\n\n\\begin{itemize}\n  \\item Rebuilt carrier scorecards, cutting reconciliation time by \\textbf{60\\%}.\n  \\item Retired 140 manual workbooks.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries TECHNICAL SKILLS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Languages:} Python, SQL, R\n\nTableau, Looker\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SELECTED PROJECTS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Lanewise} \\hfill 2023\n\n\\textit{Open-source freight rate explorer}\n\n\\begin{itemize}\n  \\item 400 GitHub stars.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries EDUCATION}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{B.S. Statistics - UC Davis} \\hfill 2015 - 2019\n\n\\textit{Davis, CA}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries CERTIFICATIONS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\begin{itemize}\n  \\item AWS Certified Data Analytics - Specialty\n  \\item dbt \\textbf{Analytics} Engineering\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SPEAKING}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Coalesce 2024} \\hfill Oct 2024\n\n\\textit{Lightning talk}\n\n\\begin{itemize}\n  \\item Ten dbt models.\n\\end{itemize}",
+    "layout": {},
+    "latex_document": "\\documentclass[10pt,letterpaper]{article}\n\\usepackage[top=0.5in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}\n\\usepackage[hidelinks]{hyperref}\n\\usepackage{mathptmx}\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{3pt}\n\\makeatletter\n\\renewcommand{\\@listI}{\\leftmargin1.5em \\itemsep0pt \\parsep0pt \\topsep2pt \\partopsep0pt}\n\\makeatother\n\\pagenumbering{gobble}\n\\renewcommand{\\baselinestretch}{1.00}\n\\begin{document}\n\\fontsize{10.0pt}{12.0pt}\\selectfont\n\\begin{center}\n\n{\\LARGE \\textbf{Dana Whitfield}}\n\nAnalytics Lead \\textbar{} Python \\textperiodcentered{} SQL \\textperiodcentered{} Tableau\n\ndana.whitfield@example.com \\textperiodcentered{} (415) 555-0163 \\textperiodcentered{} San Francisco, CA\n\n\\end{center}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries PROFESSIONAL SUMMARY}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\nAnalytics lead with \\textbf{nine years} turning messy operational data into decisions - supply chain and logistics.\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries WORK EXPERIENCE}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Senior Data Analyst - Northwind Logistics} \\hfill 2022 - Present\n\n\\textit{San Francisco, CA - Promoted from Analyst II}\n\n\\begin{itemize}\n  \\item Rebuilt carrier scorecards, cutting reconciliation time by \\textbf{60\\%}.\n  \\item Retired 140 manual workbooks.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries TECHNICAL SKILLS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Languages:} Python, SQL, R\n\nTableau, Looker\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SELECTED PROJECTS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Lanewise} \\hfill 2023\n\n\\textit{Open-source freight rate explorer}\n\n\\begin{itemize}\n  \\item 400 GitHub stars.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries EDUCATION}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{B.S. Statistics - UC Davis} \\hfill 2015 - 2019\n\n\\textit{Davis, CA}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries CERTIFICATIONS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\begin{itemize}\n  \\item AWS Certified Data Analytics - Specialty\n  \\item dbt \\textbf{Analytics} Engineering\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SPEAKING}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Coalesce 2024} \\hfill Oct 2024\n\n\\textit{Lightning talk}\n\n\\begin{itemize}\n  \\item Ten dbt models.\n\\end{itemize}\n\\end{document}",
+    "estimated_body_height_pt": 459.406
+  },
+  {
+    "name": "full-at-the-tight-layout",
+    "why": "the layout the fitter picks for a long resume, where absolute-vs-em spacing diverges most",
+    "resume": {
+      "name": "Dana Whitfield",
+      "target_title": "Analytics Lead | Python · SQL · Tableau",
+      "contact": [
+        "dana.whitfield@example.com",
+        "(415) 555-0163",
+        "San Francisco, CA"
+      ],
+      "summary": "Analytics lead with **nine years** turning messy operational data into decisions — supply chain and logistics.",
+      "skills": [
+        {
+          "label": "Languages",
+          "items": [
+            "Python",
+            "SQL",
+            "R"
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            "Tableau",
+            "Looker"
+          ]
+        },
+        {
+          "label": "Empty group",
+          "items": []
+        }
+      ],
+      "experience": [
+        {
+          "title": "Senior Data Analyst",
+          "company": "Northwind Logistics",
+          "location": "San Francisco, CA",
+          "subtitle": "Promoted from Analyst II",
+          "dates": "2022 — Present",
+          "bullets": [
+            "Rebuilt carrier scorecards, cutting reconciliation time by **60%**.",
+            "",
+            "Retired 140 manual workbooks."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.S. Statistics",
+          "school": "UC Davis",
+          "location": "Davis, CA",
+          "dates": "2015 - 2019",
+          "bullets": []
+        }
+      ],
+      "certifications": [
+        "AWS Certified Data Analytics — Specialty",
+        "dbt **Analytics** Engineering"
+      ],
+      "projects": {
+        "heading": "Selected Projects",
+        "items": [
+          {
+            "name": "Lanewise",
+            "subtitle": "Open-source freight rate explorer",
+            "dates": "2023",
+            "bullets": [
+              "400 GitHub stars."
+            ]
+          }
+        ]
+      },
+      "extra_sections": [
+        {
+          "title": "Speaking",
+          "items": [
+            {
+              "heading": "Coalesce 2024",
+              "subheading": "Lightning talk",
+              "dates": "Oct 2024",
+              "bullets": [
+                "Ten dbt models."
+              ]
+            }
+          ]
+        }
+      ],
+      "section_order": [
+        "summary",
+        "experience",
+        "skills",
+        "projects",
+        "education",
+        "certifications",
+        "Speaking"
+      ]
+    },
+    "normalized": {
+      "name": "Dana Whitfield",
+      "target_title": "Analytics Lead | Python · SQL · Tableau",
+      "contact": {
+        "email": "dana.whitfield@example.com",
+        "phone": "(415) 555-0163",
+        "location": "San Francisco, CA",
+        "links": []
+      },
+      "summary": "Analytics lead with **nine years** turning messy operational data into decisions — supply chain and logistics.",
+      "skills_section_title": "Technical Skills",
+      "skills": [
+        {
+          "label": "Languages",
+          "items": [
+            "Python",
+            "SQL",
+            "R"
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            "Tableau",
+            "Looker"
+          ]
+        },
+        {
+          "label": "Empty group",
+          "items": []
+        }
+      ],
+      "experience": [
+        {
+          "title": "Senior Data Analyst",
+          "company": "Northwind Logistics",
+          "location": "San Francisco, CA",
+          "dates": "2022 — Present",
+          "subtitle": "Promoted from Analyst II",
+          "bullets": [
+            "Rebuilt carrier scorecards, cutting reconciliation time by **60%**.",
+            "",
+            "Retired 140 manual workbooks."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.S. Statistics",
+          "school": "UC Davis",
+          "location": "Davis, CA",
+          "dates": "2015 - 2019",
+          "bullets": []
+        }
+      ],
+      "certifications": [
+        "AWS Certified Data Analytics — Specialty",
+        "dbt **Analytics** Engineering"
+      ],
+      "additional_sections": [
+        {
+          "heading": "Selected Projects",
+          "items": [
+            {
+              "title": "Lanewise",
+              "subtitle": "Open-source freight rate explorer",
+              "dates": "2023",
+              "bullets": [
+                "400 GitHub stars."
+              ]
+            }
+          ]
+        }
+      ],
+      "extra_sections": [
+        {
+          "key": "extra:speaking",
+          "title": "Speaking",
+          "items": [
+            {
+              "heading": "Coalesce 2024",
+              "subheading": "Lightning talk",
+              "dates": "Oct 2024",
+              "bullets": [
+                "Ten dbt models."
+              ]
+            }
+          ]
+        }
+      ],
+      "section_order_raw": [
+        "summary",
+        "experience",
+        "skills",
+        "projects",
+        "education",
+        "certifications",
+        "Speaking"
+      ]
+    },
+    "section_order": null,
+    "hidden_sections": null,
+    "plan": {
+      "header": {
+        "name": {
+          "text": "Dana Whitfield",
+          "ref": [
+            "name"
+          ],
+          "placeholder": "Your name"
+        },
+        "headline": {
+          "text": "Analytics Lead | Python · SQL · Tableau",
+          "ref": [
+            "target_title"
+          ],
+          "placeholder": "Headline"
+        },
+        "contact": {
+          "text": "dana.whitfield@example.com · (415) 555-0163 · San Francisco, CA",
+          "ref": [
+            "contact"
+          ],
+          "placeholder": "email · phone · city"
+        }
+      },
+      "sections": [
+        {
+          "key": "summary",
+          "title": "Professional Summary",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": null,
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "para",
+                  "runs": [
+                    {
+                      "text": "Analytics lead with ",
+                      "bold": false
+                    },
+                    {
+                      "text": "nine years",
+                      "bold": true
+                    },
+                    {
+                      "text": " turning messy operational data into decisions - supply chain and logistics.",
+                      "bold": false
+                    }
+                  ],
+                  "ref": [
+                    "summary"
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "experience",
+          "title": "Work Experience",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": [
+                "experience",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Senior Data Analyst",
+                      "ref": [
+                        "experience",
+                        0,
+                        "title"
+                      ],
+                      "placeholder": "Title"
+                    },
+                    {
+                      "text": "Northwind Logistics",
+                      "ref": [
+                        "experience",
+                        0,
+                        "company"
+                      ],
+                      "placeholder": "Company"
+                    }
+                  ],
+                  "right": {
+                    "text": "2022 - Present",
+                    "ref": [
+                      "experience",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "San Francisco, CA",
+                      "ref": [
+                        "experience",
+                        0,
+                        "location"
+                      ],
+                      "placeholder": "Location"
+                    },
+                    {
+                      "text": "Promoted from Analyst II",
+                      "ref": [
+                        "experience",
+                        0,
+                        "subtitle"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "experience",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "Rebuilt carrier scorecards, cutting reconciliation time by ",
+                          "bold": false
+                        },
+                        {
+                          "text": "60%",
+                          "bold": true
+                        },
+                        {
+                          "text": ".",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    },
+                    {
+                      "runs": [],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        1
+                      ],
+                      "printable": false
+                    },
+                    {
+                      "runs": [
+                        {
+                          "text": "Retired 140 manual workbooks.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        2
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "skills",
+          "title": "Technical Skills",
+          "title_ref": [
+            "skills_section_title"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "skills",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": true,
+                  "label": {
+                    "text": "Languages",
+                    "ref": [
+                      "skills",
+                      0,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "Python, SQL, R",
+                    "ref": [
+                      "skills",
+                      0,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            },
+            {
+              "ref": [
+                "skills",
+                1
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": true,
+                  "label": {
+                    "text": "",
+                    "ref": [
+                      "skills",
+                      1,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "Tableau, Looker",
+                    "ref": [
+                      "skills",
+                      1,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            },
+            {
+              "ref": [
+                "skills",
+                2
+              ],
+              "printable": false,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": false,
+                  "label": {
+                    "text": "Empty group",
+                    "ref": [
+                      "skills",
+                      2,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "",
+                    "ref": [
+                      "skills",
+                      2,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "projects",
+          "title": "Selected Projects",
+          "title_ref": [
+            "additional_sections",
+            0,
+            "heading"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "additional_sections",
+                0,
+                "items",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Lanewise",
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "title"
+                      ],
+                      "placeholder": "Project"
+                    }
+                  ],
+                  "right": {
+                    "text": "2023",
+                    "ref": [
+                      "additional_sections",
+                      0,
+                      "items",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Open-source freight rate explorer",
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "subtitle"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "additional_sections",
+                    0,
+                    "items",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "400 GitHub stars.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "education",
+          "title": "Education",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": [
+                "education",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "B.S. Statistics",
+                      "ref": [
+                        "education",
+                        0,
+                        "degree"
+                      ],
+                      "placeholder": "Degree"
+                    },
+                    {
+                      "text": "UC Davis",
+                      "ref": [
+                        "education",
+                        0,
+                        "school"
+                      ],
+                      "placeholder": "School"
+                    }
+                  ],
+                  "right": {
+                    "text": "2015 - 2019",
+                    "ref": [
+                      "education",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Davis, CA",
+                      "ref": [
+                        "education",
+                        0,
+                        "location"
+                      ],
+                      "placeholder": "Location"
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "education",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [],
+                  "printable": false
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "certifications",
+          "title": "Certifications",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": null,
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "certifications"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "AWS Certified Data Analytics - Specialty",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "certifications",
+                        0
+                      ],
+                      "printable": true
+                    },
+                    {
+                      "runs": [
+                        {
+                          "text": "dbt ",
+                          "bold": false
+                        },
+                        {
+                          "text": "Analytics",
+                          "bold": true
+                        },
+                        {
+                          "text": " Engineering",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "certifications",
+                        1
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "extra:speaking",
+          "title": "Speaking",
+          "title_ref": [
+            "extra_sections",
+            0,
+            "title"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "extra_sections",
+                0,
+                "items",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Coalesce 2024",
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "heading"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "right": {
+                    "text": "Oct 2024",
+                    "ref": [
+                      "extra_sections",
+                      0,
+                      "items",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Lightning talk",
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "subheading"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "extra_sections",
+                    0,
+                    "items",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "Ten dbt models.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        }
+      ]
+    },
+    "latex_body": "\\begin{center}\n\n{\\LARGE \\textbf{Dana Whitfield}}\n\nAnalytics Lead \\textbar{} Python \\textperiodcentered{} SQL \\textperiodcentered{} Tableau\n\ndana.whitfield@example.com \\textperiodcentered{} (415) 555-0163 \\textperiodcentered{} San Francisco, CA\n\n\\end{center}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries PROFESSIONAL SUMMARY}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\nAnalytics lead with \\textbf{nine years} turning messy operational data into decisions - supply chain and logistics.\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries WORK EXPERIENCE}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Senior Data Analyst - Northwind Logistics} \\hfill 2022 - Present\n\n\\textit{San Francisco, CA - Promoted from Analyst II}\n\n\\begin{itemize}\n  \\item Rebuilt carrier scorecards, cutting reconciliation time by \\textbf{60\\%}.\n  \\item Retired 140 manual workbooks.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries TECHNICAL SKILLS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Languages:} Python, SQL, R\n\nTableau, Looker\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SELECTED PROJECTS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Lanewise} \\hfill 2023\n\n\\textit{Open-source freight rate explorer}\n\n\\begin{itemize}\n  \\item 400 GitHub stars.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries EDUCATION}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{B.S. Statistics - UC Davis} \\hfill 2015 - 2019\n\n\\textit{Davis, CA}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries CERTIFICATIONS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\begin{itemize}\n  \\item AWS Certified Data Analytics - Specialty\n  \\item dbt \\textbf{Analytics} Engineering\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SPEAKING}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Coalesce 2024} \\hfill Oct 2024\n\n\\textit{Lightning talk}\n\n\\begin{itemize}\n  \\item Ten dbt models.\n\\end{itemize}",
+    "layout": {
+      "font_size_pt": 8.5,
+      "margin_vertical_in": 0.4,
+      "margin_horizontal_in": 0.4,
+      "line_spacing": 1.0
+    },
+    "latex_document": "\\documentclass[10pt,letterpaper]{article}\n\\usepackage[top=0.4in,bottom=0.4in,left=0.4in,right=0.4in]{geometry}\n\\usepackage[hidelinks]{hyperref}\n\\usepackage{mathptmx}\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{3pt}\n\\makeatletter\n\\renewcommand{\\@listI}{\\leftmargin1.5em \\itemsep0pt \\parsep0pt \\topsep2pt \\partopsep0pt}\n\\makeatother\n\\pagenumbering{gobble}\n\\renewcommand{\\baselinestretch}{1.00}\n\\begin{document}\n\\fontsize{9.5pt}{11.4pt}\\selectfont\n\\begin{center}\n\n{\\LARGE \\textbf{Dana Whitfield}}\n\nAnalytics Lead \\textbar{} Python \\textperiodcentered{} SQL \\textperiodcentered{} Tableau\n\ndana.whitfield@example.com \\textperiodcentered{} (415) 555-0163 \\textperiodcentered{} San Francisco, CA\n\n\\end{center}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries PROFESSIONAL SUMMARY}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\nAnalytics lead with \\textbf{nine years} turning messy operational data into decisions - supply chain and logistics.\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries WORK EXPERIENCE}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Senior Data Analyst - Northwind Logistics} \\hfill 2022 - Present\n\n\\textit{San Francisco, CA - Promoted from Analyst II}\n\n\\begin{itemize}\n  \\item Rebuilt carrier scorecards, cutting reconciliation time by \\textbf{60\\%}.\n  \\item Retired 140 manual workbooks.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries TECHNICAL SKILLS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Languages:} Python, SQL, R\n\nTableau, Looker\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SELECTED PROJECTS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Lanewise} \\hfill 2023\n\n\\textit{Open-source freight rate explorer}\n\n\\begin{itemize}\n  \\item 400 GitHub stars.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries EDUCATION}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{B.S. Statistics - UC Davis} \\hfill 2015 - 2019\n\n\\textit{Davis, CA}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries CERTIFICATIONS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\begin{itemize}\n  \\item AWS Certified Data Analytics - Specialty\n  \\item dbt \\textbf{Analytics} Engineering\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SPEAKING}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Coalesce 2024} \\hfill Oct 2024\n\n\\textit{Lightning talk}\n\n\\begin{itemize}\n  \\item Ten dbt models.\n\\end{itemize}\n\\end{document}",
+    "estimated_body_height_pt": 425.20599999999996
+  },
+  {
+    "name": "reader-order-and-hidden",
+    "why": "the reader's order wins, hidden sections stay in the plan flagged",
+    "resume": {
+      "name": "Dana Whitfield",
+      "target_title": "Analytics Lead | Python · SQL · Tableau",
+      "contact": [
+        "dana.whitfield@example.com",
+        "(415) 555-0163",
+        "San Francisco, CA"
+      ],
+      "summary": "Analytics lead with **nine years** turning messy operational data into decisions — supply chain and logistics.",
+      "skills": [
+        {
+          "label": "Languages",
+          "items": [
+            "Python",
+            "SQL",
+            "R"
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            "Tableau",
+            "Looker"
+          ]
+        },
+        {
+          "label": "Empty group",
+          "items": []
+        }
+      ],
+      "experience": [
+        {
+          "title": "Senior Data Analyst",
+          "company": "Northwind Logistics",
+          "location": "San Francisco, CA",
+          "subtitle": "Promoted from Analyst II",
+          "dates": "2022 — Present",
+          "bullets": [
+            "Rebuilt carrier scorecards, cutting reconciliation time by **60%**.",
+            "",
+            "Retired 140 manual workbooks."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.S. Statistics",
+          "school": "UC Davis",
+          "location": "Davis, CA",
+          "dates": "2015 - 2019",
+          "bullets": []
+        }
+      ],
+      "certifications": [
+        "AWS Certified Data Analytics — Specialty",
+        "dbt **Analytics** Engineering"
+      ],
+      "projects": {
+        "heading": "Selected Projects",
+        "items": [
+          {
+            "name": "Lanewise",
+            "subtitle": "Open-source freight rate explorer",
+            "dates": "2023",
+            "bullets": [
+              "400 GitHub stars."
+            ]
+          }
+        ]
+      },
+      "extra_sections": [
+        {
+          "title": "Speaking",
+          "items": [
+            {
+              "heading": "Coalesce 2024",
+              "subheading": "Lightning talk",
+              "dates": "Oct 2024",
+              "bullets": [
+                "Ten dbt models."
+              ]
+            }
+          ]
+        }
+      ],
+      "section_order": [
+        "summary",
+        "experience",
+        "skills",
+        "projects",
+        "education",
+        "certifications",
+        "Speaking"
+      ]
+    },
+    "normalized": {
+      "name": "Dana Whitfield",
+      "target_title": "Analytics Lead | Python · SQL · Tableau",
+      "contact": {
+        "email": "dana.whitfield@example.com",
+        "phone": "(415) 555-0163",
+        "location": "San Francisco, CA",
+        "links": []
+      },
+      "summary": "Analytics lead with **nine years** turning messy operational data into decisions — supply chain and logistics.",
+      "skills_section_title": "Technical Skills",
+      "skills": [
+        {
+          "label": "Languages",
+          "items": [
+            "Python",
+            "SQL",
+            "R"
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            "Tableau",
+            "Looker"
+          ]
+        },
+        {
+          "label": "Empty group",
+          "items": []
+        }
+      ],
+      "experience": [
+        {
+          "title": "Senior Data Analyst",
+          "company": "Northwind Logistics",
+          "location": "San Francisco, CA",
+          "dates": "2022 — Present",
+          "subtitle": "Promoted from Analyst II",
+          "bullets": [
+            "Rebuilt carrier scorecards, cutting reconciliation time by **60%**.",
+            "",
+            "Retired 140 manual workbooks."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.S. Statistics",
+          "school": "UC Davis",
+          "location": "Davis, CA",
+          "dates": "2015 - 2019",
+          "bullets": []
+        }
+      ],
+      "certifications": [
+        "AWS Certified Data Analytics — Specialty",
+        "dbt **Analytics** Engineering"
+      ],
+      "additional_sections": [
+        {
+          "heading": "Selected Projects",
+          "items": [
+            {
+              "title": "Lanewise",
+              "subtitle": "Open-source freight rate explorer",
+              "dates": "2023",
+              "bullets": [
+                "400 GitHub stars."
+              ]
+            }
+          ]
+        }
+      ],
+      "extra_sections": [
+        {
+          "key": "extra:speaking",
+          "title": "Speaking",
+          "items": [
+            {
+              "heading": "Coalesce 2024",
+              "subheading": "Lightning talk",
+              "dates": "Oct 2024",
+              "bullets": [
+                "Ten dbt models."
+              ]
+            }
+          ]
+        }
+      ],
+      "section_order_raw": [
+        "summary",
+        "experience",
+        "skills",
+        "projects",
+        "education",
+        "certifications",
+        "Speaking"
+      ]
+    },
+    "section_order": [
+      "education",
+      "summary",
+      "experience"
+    ],
+    "hidden_sections": [
+      "skills",
+      "projects"
+    ],
+    "plan": {
+      "header": {
+        "name": {
+          "text": "Dana Whitfield",
+          "ref": [
+            "name"
+          ],
+          "placeholder": "Your name"
+        },
+        "headline": {
+          "text": "Analytics Lead | Python · SQL · Tableau",
+          "ref": [
+            "target_title"
+          ],
+          "placeholder": "Headline"
+        },
+        "contact": {
+          "text": "dana.whitfield@example.com · (415) 555-0163 · San Francisco, CA",
+          "ref": [
+            "contact"
+          ],
+          "placeholder": "email · phone · city"
+        }
+      },
+      "sections": [
+        {
+          "key": "education",
+          "title": "Education",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": [
+                "education",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "B.S. Statistics",
+                      "ref": [
+                        "education",
+                        0,
+                        "degree"
+                      ],
+                      "placeholder": "Degree"
+                    },
+                    {
+                      "text": "UC Davis",
+                      "ref": [
+                        "education",
+                        0,
+                        "school"
+                      ],
+                      "placeholder": "School"
+                    }
+                  ],
+                  "right": {
+                    "text": "2015 - 2019",
+                    "ref": [
+                      "education",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Davis, CA",
+                      "ref": [
+                        "education",
+                        0,
+                        "location"
+                      ],
+                      "placeholder": "Location"
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "education",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [],
+                  "printable": false
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "summary",
+          "title": "Professional Summary",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": null,
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "para",
+                  "runs": [
+                    {
+                      "text": "Analytics lead with ",
+                      "bold": false
+                    },
+                    {
+                      "text": "nine years",
+                      "bold": true
+                    },
+                    {
+                      "text": " turning messy operational data into decisions - supply chain and logistics.",
+                      "bold": false
+                    }
+                  ],
+                  "ref": [
+                    "summary"
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "experience",
+          "title": "Work Experience",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": [
+                "experience",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Senior Data Analyst",
+                      "ref": [
+                        "experience",
+                        0,
+                        "title"
+                      ],
+                      "placeholder": "Title"
+                    },
+                    {
+                      "text": "Northwind Logistics",
+                      "ref": [
+                        "experience",
+                        0,
+                        "company"
+                      ],
+                      "placeholder": "Company"
+                    }
+                  ],
+                  "right": {
+                    "text": "2022 - Present",
+                    "ref": [
+                      "experience",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "San Francisco, CA",
+                      "ref": [
+                        "experience",
+                        0,
+                        "location"
+                      ],
+                      "placeholder": "Location"
+                    },
+                    {
+                      "text": "Promoted from Analyst II",
+                      "ref": [
+                        "experience",
+                        0,
+                        "subtitle"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "experience",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "Rebuilt carrier scorecards, cutting reconciliation time by ",
+                          "bold": false
+                        },
+                        {
+                          "text": "60%",
+                          "bold": true
+                        },
+                        {
+                          "text": ".",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    },
+                    {
+                      "runs": [],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        1
+                      ],
+                      "printable": false
+                    },
+                    {
+                      "runs": [
+                        {
+                          "text": "Retired 140 manual workbooks.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        2
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "skills",
+          "title": "Technical Skills",
+          "title_ref": [
+            "skills_section_title"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "skills",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": true,
+                  "label": {
+                    "text": "Languages",
+                    "ref": [
+                      "skills",
+                      0,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "Python, SQL, R",
+                    "ref": [
+                      "skills",
+                      0,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            },
+            {
+              "ref": [
+                "skills",
+                1
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": true,
+                  "label": {
+                    "text": "",
+                    "ref": [
+                      "skills",
+                      1,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "Tableau, Looker",
+                    "ref": [
+                      "skills",
+                      1,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            },
+            {
+              "ref": [
+                "skills",
+                2
+              ],
+              "printable": false,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": false,
+                  "label": {
+                    "text": "Empty group",
+                    "ref": [
+                      "skills",
+                      2,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "",
+                    "ref": [
+                      "skills",
+                      2,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "key": "projects",
+          "title": "Selected Projects",
+          "title_ref": [
+            "additional_sections",
+            0,
+            "heading"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "additional_sections",
+                0,
+                "items",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Lanewise",
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "title"
+                      ],
+                      "placeholder": "Project"
+                    }
+                  ],
+                  "right": {
+                    "text": "2023",
+                    "ref": [
+                      "additional_sections",
+                      0,
+                      "items",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Open-source freight rate explorer",
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "subtitle"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "additional_sections",
+                    0,
+                    "items",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "400 GitHub stars.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "additional_sections",
+                        0,
+                        "items",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "key": "certifications",
+          "title": "Certifications",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": null,
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "certifications"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "AWS Certified Data Analytics - Specialty",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "certifications",
+                        0
+                      ],
+                      "printable": true
+                    },
+                    {
+                      "runs": [
+                        {
+                          "text": "dbt ",
+                          "bold": false
+                        },
+                        {
+                          "text": "Analytics",
+                          "bold": true
+                        },
+                        {
+                          "text": " Engineering",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "certifications",
+                        1
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "extra:speaking",
+          "title": "Speaking",
+          "title_ref": [
+            "extra_sections",
+            0,
+            "title"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "extra_sections",
+                0,
+                "items",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "entry",
+                  "parts": [
+                    {
+                      "text": "Coalesce 2024",
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "heading"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "right": {
+                    "text": "Oct 2024",
+                    "ref": [
+                      "extra_sections",
+                      0,
+                      "items",
+                      0,
+                      "dates"
+                    ],
+                    "placeholder": "Dates"
+                  },
+                  "printable": true
+                },
+                {
+                  "kind": "subtitle",
+                  "parts": [
+                    {
+                      "text": "Lightning talk",
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "subheading"
+                      ],
+                      "placeholder": ""
+                    }
+                  ],
+                  "printable": true
+                },
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "extra_sections",
+                    0,
+                    "items",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "Ten dbt models.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "extra_sections",
+                        0,
+                        "items",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        }
+      ]
+    },
+    "latex_body": "\\begin{center}\n\n{\\LARGE \\textbf{Dana Whitfield}}\n\nAnalytics Lead \\textbar{} Python \\textperiodcentered{} SQL \\textperiodcentered{} Tableau\n\ndana.whitfield@example.com \\textperiodcentered{} (415) 555-0163 \\textperiodcentered{} San Francisco, CA\n\n\\end{center}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries EDUCATION}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{B.S. Statistics - UC Davis} \\hfill 2015 - 2019\n\n\\textit{Davis, CA}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries PROFESSIONAL SUMMARY}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\nAnalytics lead with \\textbf{nine years} turning messy operational data into decisions - supply chain and logistics.\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries WORK EXPERIENCE}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Senior Data Analyst - Northwind Logistics} \\hfill 2022 - Present\n\n\\textit{San Francisco, CA - Promoted from Analyst II}\n\n\\begin{itemize}\n  \\item Rebuilt carrier scorecards, cutting reconciliation time by \\textbf{60\\%}.\n  \\item Retired 140 manual workbooks.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries CERTIFICATIONS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\begin{itemize}\n  \\item AWS Certified Data Analytics - Specialty\n  \\item dbt \\textbf{Analytics} Engineering\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SPEAKING}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Coalesce 2024} \\hfill Oct 2024\n\n\\textit{Lightning talk}\n\n\\begin{itemize}\n  \\item Ten dbt models.\n\\end{itemize}",
+    "layout": {},
+    "latex_document": "\\documentclass[10pt,letterpaper]{article}\n\\usepackage[top=0.5in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}\n\\usepackage[hidelinks]{hyperref}\n\\usepackage{mathptmx}\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{3pt}\n\\makeatletter\n\\renewcommand{\\@listI}{\\leftmargin1.5em \\itemsep0pt \\parsep0pt \\topsep2pt \\partopsep0pt}\n\\makeatother\n\\pagenumbering{gobble}\n\\renewcommand{\\baselinestretch}{1.00}\n\\begin{document}\n\\fontsize{10.0pt}{12.0pt}\\selectfont\n\\begin{center}\n\n{\\LARGE \\textbf{Dana Whitfield}}\n\nAnalytics Lead \\textbar{} Python \\textperiodcentered{} SQL \\textperiodcentered{} Tableau\n\ndana.whitfield@example.com \\textperiodcentered{} (415) 555-0163 \\textperiodcentered{} San Francisco, CA\n\n\\end{center}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries EDUCATION}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{B.S. Statistics - UC Davis} \\hfill 2015 - 2019\n\n\\textit{Davis, CA}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries PROFESSIONAL SUMMARY}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\nAnalytics lead with \\textbf{nine years} turning messy operational data into decisions - supply chain and logistics.\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries WORK EXPERIENCE}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Senior Data Analyst - Northwind Logistics} \\hfill 2022 - Present\n\n\\textit{San Francisco, CA - Promoted from Analyst II}\n\n\\begin{itemize}\n  \\item Rebuilt carrier scorecards, cutting reconciliation time by \\textbf{60\\%}.\n  \\item Retired 140 manual workbooks.\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries CERTIFICATIONS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\begin{itemize}\n  \\item AWS Certified Data Analytics - Specialty\n  \\item dbt \\textbf{Analytics} Engineering\n\\end{itemize}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries SPEAKING}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Coalesce 2024} \\hfill Oct 2024\n\n\\textit{Lightning talk}\n\n\\begin{itemize}\n  \\item Ten dbt models.\n\\end{itemize}\n\\end{document}",
+    "estimated_body_height_pt": 339.786
+  },
+  {
+    "name": "sparse",
+    "why": "no header, no dates, an entry that is bullets only",
+    "resume": {
+      "name": "",
+      "contact": [],
+      "summary": "",
+      "skills": [],
+      "experience": [
+        {
+          "title": "",
+          "company": "",
+          "location": "",
+          "dates": "",
+          "bullets": [
+            "Shipped it."
+          ]
+        }
+      ],
+      "education": [],
+      "certifications": []
+    },
+    "normalized": {
+      "name": "",
+      "target_title": "",
+      "contact": {
+        "email": "",
+        "phone": "",
+        "location": "",
+        "links": []
+      },
+      "summary": "",
+      "skills_section_title": "Technical Skills",
+      "skills": [],
+      "experience": [
+        {
+          "title": "",
+          "company": "",
+          "location": "",
+          "dates": "",
+          "subtitle": "",
+          "bullets": [
+            "Shipped it."
+          ]
+        }
+      ],
+      "education": [],
+      "certifications": [],
+      "additional_sections": [],
+      "extra_sections": [],
+      "section_order_raw": []
+    },
+    "section_order": null,
+    "hidden_sections": null,
+    "plan": {
+      "header": null,
+      "sections": [
+        {
+          "key": "experience",
+          "title": "Work Experience",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": [
+                "experience",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "bullets",
+                  "ref": [
+                    "experience",
+                    0,
+                    "bullets"
+                  ],
+                  "items": [
+                    {
+                      "runs": [
+                        {
+                          "text": "Shipped it.",
+                          "bold": false
+                        }
+                      ],
+                      "ref": [
+                        "experience",
+                        0,
+                        "bullets",
+                        0
+                      ],
+                      "printable": true
+                    }
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        }
+      ]
+    },
+    "latex_body": "\\vspace{0.6ex}{\\noindent\\large\\bfseries WORK EXPERIENCE}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\begin{itemize}\n  \\item Shipped it.\n\\end{itemize}",
+    "layout": {},
+    "latex_document": "\\documentclass[10pt,letterpaper]{article}\n\\usepackage[top=0.5in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}\n\\usepackage[hidelinks]{hyperref}\n\\usepackage{mathptmx}\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{3pt}\n\\makeatletter\n\\renewcommand{\\@listI}{\\leftmargin1.5em \\itemsep0pt \\parsep0pt \\topsep2pt \\partopsep0pt}\n\\makeatother\n\\pagenumbering{gobble}\n\\renewcommand{\\baselinestretch}{1.00}\n\\begin{document}\n\\fontsize{10.0pt}{12.0pt}\\selectfont\n\\vspace{0.6ex}{\\noindent\\large\\bfseries WORK EXPERIENCE}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\begin{itemize}\n  \\item Shipped it.\n\\end{itemize}\n\\end{document}",
+    "estimated_body_height_pt": 39.81
+  },
+  {
+    "name": "unknown-order-keys",
+    "why": "a stale saved order naming sections this resume no longer has",
+    "resume": {
+      "name": "Ada Reyes",
+      "contact": [
+        "ada@example.com"
+      ],
+      "summary": "Backend engineer.",
+      "skills": [
+        {
+          "label": "Go",
+          "items": [
+            "gRPC"
+          ]
+        }
+      ],
+      "experience": [],
+      "education": [],
+      "certifications": []
+    },
+    "normalized": {
+      "name": "Ada Reyes",
+      "target_title": "",
+      "contact": {
+        "email": "ada@example.com",
+        "phone": "",
+        "location": "",
+        "links": []
+      },
+      "summary": "Backend engineer.",
+      "skills_section_title": "Technical Skills",
+      "skills": [
+        {
+          "label": "Go",
+          "items": [
+            "gRPC"
+          ]
+        }
+      ],
+      "experience": [],
+      "education": [],
+      "certifications": [],
+      "additional_sections": [],
+      "extra_sections": [],
+      "section_order_raw": []
+    },
+    "section_order": [
+      "projects",
+      "certifications",
+      "skills",
+      "nonsense",
+      "summary"
+    ],
+    "hidden_sections": null,
+    "plan": {
+      "header": {
+        "name": {
+          "text": "Ada Reyes",
+          "ref": [
+            "name"
+          ],
+          "placeholder": "Your name"
+        },
+        "headline": {
+          "text": "",
+          "ref": [
+            "target_title"
+          ],
+          "placeholder": "Headline"
+        },
+        "contact": {
+          "text": "ada@example.com",
+          "ref": [
+            "contact"
+          ],
+          "placeholder": "email · phone · city"
+        }
+      },
+      "sections": [
+        {
+          "key": "skills",
+          "title": "Technical Skills",
+          "title_ref": [
+            "skills_section_title"
+          ],
+          "groups": [
+            {
+              "ref": [
+                "skills",
+                0
+              ],
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "skill",
+                  "printable": true,
+                  "label": {
+                    "text": "Go",
+                    "ref": [
+                      "skills",
+                      0,
+                      "label"
+                    ],
+                    "placeholder": "Group"
+                  },
+                  "items": {
+                    "text": "gRPC",
+                    "ref": [
+                      "skills",
+                      0,
+                      "items"
+                    ],
+                    "placeholder": "comma, separated, skills"
+                  }
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "key": "summary",
+          "title": "Professional Summary",
+          "title_ref": null,
+          "groups": [
+            {
+              "ref": null,
+              "printable": true,
+              "blocks": [
+                {
+                  "kind": "para",
+                  "runs": [
+                    {
+                      "text": "Backend engineer.",
+                      "bold": false
+                    }
+                  ],
+                  "ref": [
+                    "summary"
+                  ],
+                  "printable": true
+                }
+              ]
+            }
+          ],
+          "hidden": false
+        }
+      ]
+    },
+    "latex_body": "\\begin{center}\n\n{\\LARGE \\textbf{Ada Reyes}}\n\nada@example.com\n\n\\end{center}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries TECHNICAL SKILLS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Go:} gRPC\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries PROFESSIONAL SUMMARY}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\nBackend engineer.",
+    "layout": {},
+    "latex_document": "\\documentclass[10pt,letterpaper]{article}\n\\usepackage[top=0.5in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}\n\\usepackage[hidelinks]{hyperref}\n\\usepackage{mathptmx}\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{3pt}\n\\makeatletter\n\\renewcommand{\\@listI}{\\leftmargin1.5em \\itemsep0pt \\parsep0pt \\topsep2pt \\partopsep0pt}\n\\makeatother\n\\pagenumbering{gobble}\n\\renewcommand{\\baselinestretch}{1.00}\n\\begin{document}\n\\fontsize{10.0pt}{12.0pt}\\selectfont\n\\begin{center}\n\n{\\LARGE \\textbf{Ada Reyes}}\n\nada@example.com\n\n\\end{center}\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries TECHNICAL SKILLS}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\n\\textbf{Go:} gRPC\n\n\\vspace{0.6ex}{\\noindent\\large\\bfseries PROFESSIONAL SUMMARY}\\par\\nopagebreak\\vspace{0.3ex}\\hrule height 0.5pt\\nopagebreak\\vspace{0.75ex}\n\nBackend engineer.\n\\end{document}",
+    "estimated_body_height_pt": 112.35600000000001
+  }
+]

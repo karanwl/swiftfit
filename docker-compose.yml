@@ -1,0 +1,25 @@
+# docker compose up -d   then open http://localhost:8000
+#
+# Data lives in the `swiftfit-data` volume. To back it up:
+#   docker compose exec swiftfit swiftfit backup /data/backup
+#   docker compose cp swiftfit:/data/backup ./swiftfit-backup
+services:
+  swiftfit:
+    build: .
+    image: swiftfit:local
+    # 127.0.0.1 ONLY. SwiftFit has no login; publishing on 0.0.0.0 would let
+    # anyone on your network use it, saved AI keys included.
+    ports:
+      - "127.0.0.1:8000:8000"
+    # A named volume rather than ./data: it starts owned by the image's
+    # non-root user, where a bind-mounted folder is created by root.
+    volumes:
+      - swiftfit-data:/data
+    # Lets a local model on this computer be reached from the container:
+    # use http://host.docker.internal:11434/v1 for Ollama in Settings.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  swiftfit-data:

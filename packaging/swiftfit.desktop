@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SwiftFit
+Comment=Tailored resumes from your own history, on your own computer
+Exec=SwiftFit
+Icon=swiftfit
+Categories=Office;
+Terminal=false

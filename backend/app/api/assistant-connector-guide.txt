@@ -1,0 +1,36 @@
+# SwiftFit assistant connector
+
+SwiftFit serves an MCP endpoint at `/mcp` on the same address as the app, for example `http://localhost:8000/mcp`. An assistant that supports remote MCP with OAuth (Claude Code, Claude Desktop, and others) can connect to it and work on your SwiftFit data from the chat: save jobs, tailor resumes, and track applications.
+
+It is on by default and only answers to this computer. Set `ALLOW_ASSISTANT_CONNECTOR=false` to turn it off.
+
+## Connecting
+
+Claude Code:
+
+    claude mcp add --transport http swiftfit http://localhost:8000/mcp
+
+Claude Desktop and other hosts: add a remote MCP server with the URL above. If your host only launches local commands, `npx mcp-remote http://localhost:8000/mcp` bridges to it.
+
+Use the port SwiftFit printed when it started if it is not 8000.
+
+The host registers itself, opens SwiftFit's consent page in your browser, and you press Allow. There is no account to sign in to: SwiftFit has one local user. Each connection can be limited (profile, jobs, resume, applications; read or write) or disconnected in Settings → AI assistants, and changes apply to tokens already issued.
+
+## What it can do
+
+- Account and setup: `get_account`, `get_setup_review`, `preview_setup_changes`, `apply_setup_changes`, `set_resume_length`, `get_user_settings`, `update_user_settings`.
+- Base resume: `save_resume`, `review_base_resume`, `preview_base_resume_changes`, `apply_base_resume_changes`. Reviews are deterministic checks; drafts are shown beside the original and nothing is saved without an approve, edit or reject decision for each change.
+- Jobs and tailoring: `save_external_job`, `start_agent_tailoring`, the staged tailoring tools, `get_agent_resume_context` and `save_agent_authored_resume` for a resume the assistant writes itself, and `get_tailored_resume` for the PDF and DOCX.
+- Applications: `list_applications`, `update_application_stage`.
+
+SwiftFit does not search for jobs. You, or the assistant, bring each posting.
+
+Tailoring that SwiftFit runs itself uses the AI provider set in Settings → AI provider. Tailoring the assistant does through the staged tools runs on the assistant's own model.
+
+## Troubleshooting
+
+A `401` from `/mcp` without a token is the expected OAuth challenge, not an outage: the host should follow the advertised metadata, register at `/register`, and continue with PKCE at `/authorize`. If the host reports a missing client ID, it does not support dynamic client registration.
+
+A `421` means the request reached SwiftFit under a hostname it does not answer to. SwiftFit only accepts `localhost`, `127.0.0.1` and names listed in `SWIFTFIT_ALLOWED_HOSTS`.
+
+The integration tests are `uv run pytest tests/test_assistant_connector.py -q` from the `backend` folder.

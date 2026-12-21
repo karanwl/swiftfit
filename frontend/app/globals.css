@@ -1,0 +1,821 @@
+@import "tailwindcss";
+
+/* DAYLIGHT
+   ===========================================================================
+   Warm off-white ground, white panels, hairline rules, one blue accent.
+   Token names are unchanged from the previous instrument-panel world so the
+   components keep working; only their values and meanings moved:
+
+     stock -> page ground      field -> a panel face     rule -> a hairline
+     ink   -> text             pen   -> the accent (blue; actions, selection)
+     pass  -> good / new       flag  -> caution (stalled, near a limit)
+     stamp -> error / destructive
+     target -> a rarely used secondary accent
+
+   Colour carries meaning, not decoration: no gradients, no glow, no shadows on
+   cards. Put a NEW value in a token, never a hex in a component. */
+
+@theme {
+  /* ---- The console ------------------------------------------------------
+     Four steps, darkest at the bezel and lightest at the panel you read. Not
+     black: pure #000 makes every hairline vibrate and every readout bloom.
+     These are a cool graphite with a trace of blue, which is what backlit
+     instrument glass actually looks like. */
+  --color-stock: #f6f5f2;
+  --color-field: #ffffff;
+  --color-field-2: #faf9f6;
+  --color-field-3: #eceae5;
+
+  /* Panel seams. The workhorse: separation is a hairline, never a shadow. */
+  --color-rule: #dddad3;
+  --color-rule-strong: #b9b5ab;
+
+  /* ---- Readouts ---------------------------------------------------------
+     WHITE is the current reading. Four ranks, every one AA on every panel
+     above — `ink-4` is NOT dimmer than `ink-3`, because a label below 4.5:1 is
+     an accessibility defect wearing the costume of restraint. */
+  --color-ink: #1c1b19;
+  --color-ink-2: #4a4843;
+  --color-ink-3: #5e5b54;
+  --color-ink-4: #5e5b54;
+
+  /* ---- RED — warning ----------------------------------------------------
+     Disqualifying. A blocker on a posting, a failed run, a destructive
+     action. Never "this is important"; only "this is out of limits". */
+  --color-stamp: #b3261e;
+  --color-stamp-strong: #8f1d17;
+  --color-stamp-soft: rgba(179, 38, 30, 0.08);
+  --color-stamp-border: rgba(179, 38, 30, 0.35);
+
+  /* ---- CYAN — reference / selected --------------------------------------
+     The cut-off, the filters in force, the active tab, focus. Things the
+     system is measuring against, and things you have selected. Every action
+     is cyan because an action is you addressing the panel. */
+  --color-pen: #2a4ba0;
+  --color-pen-strong: #1e3a80;
+  --color-pen-soft: rgba(42, 75, 160, 0.08);
+  --color-pen-border: rgba(42, 75, 160, 0.35);
+
+  /* ---- MAGENTA — the commanded value ------------------------------------
+     On a flight deck, magenta is what the aircraft has been TOLD to do. Here
+     it is your ideal-role profile: the target every posting is measured
+     against. It appears on the tape as the target bug and nowhere else, which
+     is what keeps it meaning something. */
+  --color-target: #7a3e8e;
+  --color-target-soft: rgba(122, 62, 142, 0.08);
+  --color-target-border: rgba(122, 62, 142, 0.35);
+
+  /* ---- GREEN — nominal --------------------------------------------------
+     Within limits. Cleared the cut-off, a stage completed, a saved entry. */
+  --color-pass: #0b6b44;
+  --color-pass-soft: rgba(11, 107, 68, 0.09);
+  --color-pass-border: rgba(11, 107, 68, 0.35);
+
+  /* ---- AMBER — caution --------------------------------------------------
+     Outside preference but not disqualifying: a near miss, a stale ranking, a
+     stage waiting on another. The most over-used colour in dashboards and the
+     most disciplined here. */
+  --color-flag: #7a4700;
+  --color-flag-soft: rgba(122, 71, 0, 0.09);
+  --color-flag-border: rgba(122, 71, 0, 0.35);
+
+  /* ---- The deep field ---------------------------------------------------
+     The bezel behind the panels, and the flood on Persuade surfaces. Darker
+     and bluer than the console so a panel laid on it reads as lit glass in a
+     dark housing. */
+  --color-brand: #f6f5f2;
+  --color-brand-deep: #eceae5;
+  --color-on-brand: #1c1b19;
+  --color-on-brand-2: #5e5b54;
+
+  /* ---- The tape ---------------------------------------------------------
+     A grade is read as a POSITION on a scale, like altitude. `grade` is the
+     pointer below the cut-off, `grade-over` above it, `grade-track` the
+     unlit scale. Rule 2: colour reinforces, position carries. */
+  --color-grade: #5e5b54;
+  --color-grade-over: #0b6b44;
+  --color-grade-track: #eceae5;
+
+  /* The hatch marking a screened rather than fire-assayed reading. A stencil
+     cut through whatever the pointer colour is, never a colour of its own. */
+  --color-hatch: rgba(255, 255, 255, 0.55);
+
+  /* ---- Trim -------------------------------------------------------------
+     RULE 2 WAS WRONG, and this is the correction.
+
+     "A certificate is trimmed, not moulded" was true about paper and false
+     about software. Sharp corners on a *container* read as precise; sharp
+     corners on a *control* read as unfinished, because nothing a person can
+     press has hard corners in any interface they use daily. Zero radius on
+     every button and input was the single loudest reason this build read as
+     dated rather than crisp.
+
+     Containers stay tight (`l`), controls get enough to read as pressable
+     (`m`), and the document's own ruled tables stay square — a table is
+     printed, not pressed. */
+  --radius-none: 0px;
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --radius-full: 9999px;
+
+  /* ---- Lift -------------------------------------------------------------
+     One shadow, for one situation: a sheet lying on top of another sheet.
+     Menus, dialogs, popovers. Never a card, never a row, never a button.
+
+     `sheet` is for a menu or dialog lying over the page. `lift` is the new
+     one and it does the job "no elevation at all" got wrong: a document
+     resting on the committed field has to actually rest on something, or the
+     composition reads as two flat colours meeting rather than as an object on
+     a ground. Used on the hero certificate and nothing else. */
+  --shadow-sheet: 0 1px 1px rgba(26, 31, 28, 0.08), 0 8px 20px -6px rgba(26, 31, 28, 0.22);
+  --shadow-lift: none;
+
+  /* ---- Type -------------------------------------------------------------
+     Two faces with a strict division of labour (rule 4). Archivo sets
+     everything a person wrote; Spline Sans Mono sets everything an instrument
+     measured. Both are loaded through next/font in app/layout.tsx, self-hosted
+     with a metric-matched fallback, so there is no network request on first
+     paint and no layout shift when they swap in. */
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Six ranks. `micro` is the engraved field caption — uppercase, tracked
+     wide, and the most characteristic single object in this world. It is a
+     LABEL rank, never a body rank: uppercase text at length is unreadable.
+
+     `display` exists because the Persuade surfaces genuinely need a rank above
+     `title`, and it was being reached for as an arbitrary literal in two
+     places — the landing hero and the sign-in specimen heading — which is drift
+     dressed as a one-off. It is fluid rather than fixed: a fixed 2.75rem
+     headline wraps to four lines on a phone. */
+  /* Display runs to 4.5rem now. The first build capped it at 2.75rem, which
+     is a heading, not a statement — and a Persuade surface whose largest
+     object is a heading has no first viewport, only a top. */
+  --text-display: clamp(2.5rem, 6.5vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: 1.875rem;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.01em;
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.35;
+  --text-section--letter-spacing: 0;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.45;
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.35;
+  --text-micro--letter-spacing: 0;
+
+  /* ---- Rhythm -----------------------------------------------------------
+     OPENED UP a full step from the first build, which packed rows to the
+     density of a printed form and read as cramped rather than confident.
+     Density is a virtue in the register, where rows are compared; it is not a
+     virtue between regions, where it just makes the page feel anxious. The air
+     went to the gaps that separate ideas, not into the rows. */
+  --spacing-hair: 0.25rem;
+  --spacing-tight: 0.625rem;
+  --spacing-snug: 1.25rem;
+  --spacing-section: 2.5rem;
+  --spacing-region: 5rem;
+
+  --container-prose: 62ch;
+  --spacing-topbar: 52px;
+
+  /* ---- Motion -----------------------------------------------------------
+     A document does not animate. There is one authored moment in this build —
+     the stamp landing when a run reports — and it is the only thing that uses
+     `--ease-press`. Everything else is a state change at `--duration-fast`. */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-press: cubic-bezier(0.2, 1.4, 0.4, 1);
+  --duration-fast: 110ms;
+  --duration-base: 160ms;
+  --duration-stamp: 420ms;
+}
+
+/* Light is the default for everyone. An explicit choice stamps `data-theme`
+   on <html> (inline script in app/layout.tsx); only "dark" changes anything. */
+/* Daylight is the only default. Dark is an explicit choice (data-theme="dark"). */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-stock: #151412;
+  --color-field: #1d1c1a;
+  --color-field-2: #232220;
+  --color-field-3: #2b2a27;
+  --color-rule: #35332f;
+  --color-rule-strong: #57544d;
+  --color-ink: #f3f1ec;
+  --color-ink-2: #cbc7be;
+  --color-ink-3: #a29e94;
+  --color-ink-4: #a29e94;
+  --color-stamp: #ff7b72;
+  --color-stamp-strong: #ffa39d;
+  --color-stamp-soft: rgba(255, 123, 114, 0.12);
+  --color-stamp-border: rgba(255, 123, 114, 0.4);
+  --color-pen: #8fa8f0;
+  --color-pen-strong: #b5c6f7;
+  --color-pen-soft: rgba(143, 168, 240, 0.12);
+  --color-pen-border: rgba(143, 168, 240, 0.4);
+  --color-target: #c48ad6;
+  --color-target-soft: rgba(196, 138, 214, 0.12);
+  --color-target-border: rgba(196, 138, 214, 0.4);
+  --color-pass: #4cc790;
+  --color-pass-soft: rgba(76, 199, 144, 0.12);
+  --color-pass-border: rgba(76, 199, 144, 0.4);
+  --color-flag: #e0a24a;
+  --color-flag-soft: rgba(224, 162, 74, 0.12);
+  --color-flag-border: rgba(224, 162, 74, 0.4);
+  --color-brand: #151412;
+  --color-brand-deep: #0f0e0d;
+  --color-on-brand: #f3f1ec;
+  --color-on-brand-2: #a29e94;
+  --color-grade: #a29e94;
+  --color-grade-over: #4cc790;
+  --color-grade-track: #2b2a27;
+  --color-hatch: rgba(21, 20, 18, 0.45);
+  color-scheme: dark;
+}
+
+
+html {
+  background: var(--color-stock);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings carry weight and tighter tracking rather than a second family.
+   Archivo at 600 against body at 400 is a clear step without a serif that
+   would fight the document's machine-set numbers. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* THE FIELD LABEL.
+   Was uppercase and tracked +0.09em on every field name, column head and
+   caption in the application. Individually characteristic; at that density it
+   was the single most dated thing in the build — uppercase tracked labels
+   everywhere is a 1985 form, and it made every screen shout its own
+   scaffolding louder than its content.
+
+   Sentence case, normal tracking, medium weight, quiet ink. It still reads as
+   a label rather than as content, which was the only job it ever had. */
+.caption {
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+  color: var(--color-ink-3);
+}
+
+/* Anything an instrument measured. `tabular-nums` is not optional here: a
+   column of grades that reflows as it ticks is a column you cannot read down,
+   and this app polls. */
+.measured {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Kept as a utility name because plenty of numbers are set in Archivo (counts
+   inside prose, for one) and still must not reflow. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* THE BEZEL SCALE.
+   Was an engine-turned guilloche band — the security print on a certificate.
+   The same 6px strip is now a machined tick scale, which is what runs along the
+   edge of a real instrument bezel: evenly spaced graduations, brighter every
+   fifth. Same call sites, same height, entirely different object.
+
+   `background-image` only: no extra element, no image request. */
+.guilloche {
+  display: none;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--color-rule-strong) 0 1px,
+      transparent 1px 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-pen) 55%, transparent) 0 1px,
+      transparent 1px 25px
+    );
+}
+
+/* One focus ring for the whole app, in the pen — because focus is the user's
+   position, and the user's marks are blue. `:focus-visible` so it appears for
+   the keyboard and not on every mouse click, and offset so it clears the
+   control's own hairline in both themes.
+
+   NO `border-radius` HERE. It used to force `0`, which was the last surviving
+   assertion of the reversed no-radius rule — and an actively harmful one, since
+   `outline` already follows the element's own corners. Forcing zero drew a
+   square ring around every rounded button. Saying nothing is what makes the
+   ring fit whatever it is wrapping. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-pen);
+  outline-offset: 2px;
+}
+
+/* A QUESTION THAT MOVED UNDER THE USER IS NOT A CONTROL THEY TABBED TO.
+   `QuestionSequence` moves focus onto the question that arrives so a screen
+   reader announces it — that focus move is the accessible half of asking one at
+   a time — but the ring above is this app's language for WHERE THE KEYBOARD IS,
+   and these headings are not in the tab order and cannot be tabbed to. Drawn
+   around a line of display prose it reads as a text selection.
+
+   UNLAYERED, AND THAT IS THE WHOLE REASON THIS RULE LIVES HERE. Tailwind v4
+   emits utilities into `@layer utilities`, and an unlayered author rule beats a
+   layered one regardless of specificity — so `focus:outline-none` on the
+   heading is generated correctly, appears in the stylesheet, and still loses to
+   the unlayered rule above it. Measured in the browser: computed
+   `outline-style: solid`. This file's own rules are unlayered, so an override
+   has to be written here rather than as a class on the element. */
+[data-question-heading]:focus-visible {
+  outline: none;
+}
+
+/* Tailwind v4 stopped applying `cursor: pointer` to buttons. Native <a href>
+   keeps its own; this covers the rest, and excludes :disabled so a dead
+   control does not advertise itself as clickable. */
+:where(button, [role="button"], summary):not(:disabled) {
+  cursor: pointer;
+}
+
+/* Touch targets: the floor is 44px, which a 30px dense row does not reach.
+   The hit area is extended past the visual bounds rather than padding every
+   control until the document loosens — the row still reads tight, but the
+   tappable region is honest. Opt out with `.hit-auto` inside a register row
+   that is already tall. */
+/* The home indicator's strip belongs to the system. A docked bar that ignores
+   it puts its labels under the gesture area, where a tap swipes the app away
+   instead. Zero everywhere it does not apply, so this is safe to use freely. */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* IN THE COMPONENTS LAYER, NOT UNLAYERED.
+   Unlayered CSS beats every layered utility regardless of source order, so
+   `position: relative` here silently overrode `absolute` on any element
+   carrying both — the chat's scroll-to-bottom button was laid out in flow
+   instead of floating over the thread, and nothing errored. In the components
+   layer the utility wins, which is the intent: this supplies a containing
+   block only when the element does not already have one. */
+@layer components {
+  .hit-target {
+    position: relative;
+  }
+  .hit-target::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 0 0;
+    min-height: 44px;
+    translate: 0 -50%;
+  }
+  .hit-auto::after {
+    content: none;
+  }
+}
+
+/* THE ONE AUTHORED MOMENT.
+   A rubber stamp is pressed, not faded in: it arrives slightly oversized and
+   off-angle, lands hard, and settles. `--ease-press` overshoots on purpose and
+   is used by nothing else in the system. Fires once, when a run reports and
+   the cut-off is drawn. */
+/* A legend tile lighting. It used to be a rubber stamp pressing on at an
+   angle, which was right for a certificate and absurd on a panel — nothing on
+   an instrument arrives rotated. It flashes once at full brightness and settles
+   to its lit state, which is what an annunciator does on self-test. */
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    filter: brightness(2.4);
+  }
+  40% {
+    opacity: 1;
+    filter: brightness(2.4);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+.stamp-press {
+  animation: stamp-press var(--duration-stamp) var(--ease-press) both;
+}
+
+/* THE GRADES DRAWING THEMSELVES.
+   The bars measure out to their length on first paint instead of arriving
+   already drawn. This is the page's second authored moment and it earns its
+   place: the whole argument is that every posting was measured, and watching
+   the measurement happen says that in a way a static bar cannot.
+
+   `transform` on an already-visible element, so nothing is hidden if the
+   animation never runs, and the reduced-motion rule collapses it to a single
+   frame rather than removing the bar. */
+@keyframes grade-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.grade-draw {
+  transform-origin: left center;
+  animation: grade-draw 620ms var(--ease-out-quart) both;
+}
+
+/* Honour the OS setting. Not `animation: none` — collapsing to 1ms keeps
+   transitionend/animationend listeners firing, so anything sequenced off them
+   still completes instead of hanging. */
+/* A SHEET ARRIVES FROM THE EDGE IT IS DOCKED TO.
+   Sliding up from the bottom is what makes it read as the same object as the
+   bar that opened it, rather than a dialog that happened to appear down there.
+   The scrim fades on its own and slightly slower, so the register behind
+   dims into place instead of snapping. */
+@keyframes sheet-rise {
+  from {
+    translate: 0 100%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sheet-panel {
+  animation: sheet-rise 260ms var(--ease-out-quart) both;
+}
+
+/* THE SAME ARRIVAL, FROM THE SIDE.
+   The tablet band opens the assistant as a right-anchored panel rather than a
+   bottom sheet, and it has to come from the edge its handle is on for the same
+   reason the sheet rises from the bar that opened it: a panel that fades in
+   somewhere is a dialog, a panel that slides out of an edge is the thing that
+   was folded against that edge. */
+@keyframes panel-slide {
+  from {
+    translate: 100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+.panel-slide-in {
+  animation: panel-slide 260ms var(--ease-out-quart) both;
+}
+
+/* The same movement mirrored, for a panel whose handle is on the LEFT edge.
+   A panel must come out of the edge you pressed; sliding the assistant in from
+   the right when its tab is on the left reads as a different panel arriving. */
+@keyframes panel-slide-left {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+.panel-slide-in-left {
+  animation: panel-slide-left 260ms var(--ease-out-quart) both;
+}
+
+.sheet-scrim {
+  animation: scrim-in 200ms linear both;
+}
+
+/* A DIALOG THAT WAS NOT ASKED FOR.
+   The sheet and the side panel slide out of the edge their handle is on,
+   because you pressed that handle. The membership overlay has no handle — it
+   arrives because the server refused something — so there is no edge for it to
+   come from and a full slide would be a lie about where it lives.
+
+   Eight pixels and a fade instead. It reads as a sheet being set down on the
+   page rather than flying in from off-screen, which is the calmer of the two
+   and the right register for "the thing you just pressed is not available".
+   The same motion works bottom-anchored on a phone and centred on a desktop,
+   so one animation serves both anchors. */
+@keyframes dialog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dialog-rise {
+  animation: dialog-rise 220ms var(--ease-out-quart) both;
+}
+
+
+/* ROWS ARRIVING.
+   The register replaced its contents with no transition, so a page change read
+   as a flicker rather than as new rows. A short rise-and-fade, staggered a few
+   milliseconds down the list, makes the order legible as it lands — the eye
+   follows the sequence instead of re-reading the whole block.
+
+   Capped at eight steps: beyond that the stagger stops reading as sequence and
+   starts reading as lag, and a twenty-row page would spend a third of a second
+   finishing. */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.register > li {
+  animation: row-in var(--duration-base) var(--ease-out-quart) both;
+  animation-delay: calc(min(var(--row-index, 0), 8) * 18ms);
+}
+
+/* ONE QUESTION ARRIVING, and it borrows the row's motion for the row's reason:
+   a question swapped in with no transition reads as a flicker, and the change
+   of subject is the one thing the person has to notice. No stagger — only one
+   thing is ever arriving, and the sequence's order is carried by the count
+   above it rather than by anything moving together. */
+.question-in {
+  animation: row-in var(--duration-base) var(--ease-out-quart) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Placeholders at the shape and size of the content they replace, so the
+   document does not reflow when it arrives. Square, and a stock step rather
+   than a grey — a blank row on a form is still part of the form. */
+@keyframes stock-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+.skeleton {
+  animation: stock-pulse 1.6s var(--ease-out-quart) infinite;
+  background: var(--color-field-3);
+}
+
+/* The register's zebra. Applied to tbody rows rather than to each row's class,
+   so a filtered or paginated list cannot end up with two adjacent stripes. */
+.register > *:nth-child(even) {
+  background: var(--color-field-2);
+}
+
+/* THE INSTRUMENT WORKING.
+
+   The one wait in this app that is genuinely long is the first ranking, and it
+   was drawn as five pulsing grey bars. A pulse says "something is loading"; it
+   does not say the machine is doing the specific thing the user asked for, and
+   over twenty seconds it stops reading as progress at all.
+
+   This is a traverse: a narrow bright band crossing the panel head, left to
+   right, the way a scanning instrument sweeps its range. It is indeterminate
+   on purpose — the honest claim is "still working", and a determinate bar for
+   a duration nobody can predict is a lie that gets caught every time it
+   stalls at 90%. The determinate part is the COUNTS beside each stage, which
+   are real numbers off the backend.
+
+   Kept to the panel's own top rule so it reads as part of the instrument
+   rather than as a progress bar bolted above it. */
+@keyframes traverse {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    /* Past the right edge by its own width, so the band leaves cleanly rather
+       than stopping short and vanishing mid-panel. */
+    transform: translateX(815%);
+  }
+}
+
+.traverse {
+  overflow: hidden;
+  position: relative;
+}
+
+.traverse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* A NARROW BAND, NOT A GRADIENT WASH. At 25% of a wide panel the falloff
+     was most of the element and the whole thing read as a smudge rather than
+     as something crossing. Narrower, with the solid core carrying most of the
+     width, reads as a scan head. */
+  width: 14%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-pen) 30%,
+    var(--color-pen) 70%,
+    transparent
+  );
+  animation: traverse 1.9s linear infinite;
+}
+
+/* A STAGE LIGHTING UP.
+   The marker for the stage in flight breathes; the ones done are solid and the
+   ones ahead are hollow. Position already carries the state (see the stepper),
+   so this is reinforcement rather than the only signal — which is what lets
+   the reduced-motion rule flatten it to a static square with nothing lost. */
+@keyframes stage-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.stage-live {
+  animation: stage-live 1.4s var(--ease-out-quart) infinite;
+}
+
+/* THE BLANK FORM, WAITING TO BE FILLED.
+   Placeholder register rows during a build. Deliberately NOT the grey pulse
+   used elsewhere: this stands in for a ruled list that is being written, so it
+   is drawn as the ruled list with nothing written on it yet, and the traverse
+   above is what says the writing is happening. The rows fade down the list so
+   the eye is not asked to read five equally-insistent empty rows. */
+.blank-row {
+  animation: stock-pulse 2.4s var(--ease-out-quart) infinite;
+  animation-delay: calc(var(--row-index, 0) * 160ms);
+}
+
+/* RANGE INPUTS.
+   The one control that was still rendering in native UA chrome — a rounded
+   thumb in the browser's own accent colour, which is the only object in the
+   application outside the four inks and the only rounded one. It sets the
+   layout panel's margins and type size, so it is a real control, not a stray.
+
+   Drawn as a slide on a ruled track: a square graphite track and a square pen
+   thumb, `--radius-s` on the thumb because a control this small reads as
+   damaged at a hard 90 degrees. Both vendor pseudo-elements are required and
+   cannot be combined into one selector list — a browser that does not
+   understand one of them drops the whole rule. */
+/* A CHECKBOX IS A CONTROL IN THIS WORLD TOO.
+   Left bare, every one of these rendered in the browser's own accent — a
+   default system blue that appears nowhere else in the palette, on a surface
+   built out of four inks. `accent-color` is all it takes, and the size goes up
+   with it: the platform default is 13px, which is under the 24px WCAG 2.2 sets
+   for a target and reads as an afterthought beside a 40px field. The label
+   around it carries the rest of the hit area — see the rows in
+   settings/filter-rules.tsx and jobs/assistant-rail.tsx. */
+input[type="checkbox"] {
+  accent-color: var(--color-pen);
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--color-grade-track);
+  border: 1px solid var(--color-rule);
+}
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  background: var(--color-grade-track);
+  border: 1px solid var(--color-rule);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 14px;
+  margin-top: -6px;
+  background: var(--color-pen);
+  border: 1px solid var(--color-pen-strong);
+  border-radius: var(--radius-s);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 14px;
+  background: var(--color-pen);
+  border: 1px solid var(--color-pen-strong);
+  border-radius: var(--radius-s);
+}
+
+/* ── The landing deck ──────────────────────────────────────────────────────
+ *
+ * One section per screen, settling as you scroll rather than drifting to a
+ * stop mid-join.
+ *
+ * `mandatory`, AND THE PRECONDITION IT DEPENDS ON. Mandatory snap forces the
+ * scroller to a snap point at the end of every gesture, so any section taller
+ * than the viewport has its lower half made unreachable: scrolling into it
+ * throws you straight back to its start. That is the classic scroll-jacking
+ * bug, it is invisible on the developer's tall monitor, and it is total — the
+ * content is simply gone for anyone on a short window. This file used to say
+ * `proximity, NEVER mandatory` for exactly that reason.
+ *
+ * What changed is not the risk assessment, it is the content: every slide is
+ * now measured to fit inside one viewport, from a 375x553 phone up, so there is
+ * no lower half to strand. `scroll-snap-stop: always` on top of that is what
+ * makes one gesture advance exactly one slide instead of flicking past two.
+ *
+ * THE FLOORS BELOW ARE WHAT KEEP THAT HONEST. If a future edit makes a slide
+ * taller than the shortest guarded viewport, mandatory snap will hide the
+ * overflow rather than show a scrollbar — so `landing-tool-entry.test.tsx` and
+ * the measurement in the deck's own probe are the guard, not this comment.
+ *
+ * THREE GUARDS on top of that:
+ *   - a HEIGHT floor, for the laptop-with-devtools-open case, where the
+ *     viewport is short enough that every section overflows anyway;
+ *     (the width floor is gone — a phone slide is one screen now, so snapping
+ *     helps there rather than fighting the reader;)
+ *   - `prefers-reduced-motion`, since snapping is motion the user did not ask
+ *     for and vestibular triggers are exactly this: movement that continues
+ *     after the hand stops.
+ *
+ * The deck is its own scroll container rather than the document, so none of
+ * this leaks into the signed-in app — `html` is shared, this element is not.
+ */
+.deck {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  /* iOS: keep momentum scrolling inside a nested scroller. */
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-height: 520px) and (prefers-reduced-motion: no-preference) {
+  .deck {
+    scroll-snap-type: y mandatory;
+  }
+  .deck .slide {
+    scroll-snap-align: start;
+    /* `always`, not `normal`: one gesture should advance exactly one slide.
+     * With `normal` a trackpad flick crosses two or three, which is the whole
+     * behaviour this deck is for. Safe only because no slide overflows. */
+    scroll-snap-stop: always;
+  }
+
+  /* THE FOOTER HAS TO BE A SNAP POINT OR IT CANNOT BE REACHED AT ALL.
+   * Mandatory snap only ever settles ON a snap point, and the footer is
+   * shorter than a slide, so without this the scroller pulls back to the last
+   * slide every time and the final ~160px of the page — the links into the
+   * public job pages, and the only crawl path out of the front page — simply
+   * do not exist. `end` rather than `start` because the footer is not a screen
+   * of its own: aligning its bottom edge to the container's makes the snap
+   * position the true end of the scroll. */
+  .deck > footer {
+    scroll-snap-align: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck {
+    scroll-behavior: auto;
+  }
+}

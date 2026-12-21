@@ -1,0 +1,146 @@
+{
+ "resume": {
+  "name": "Sam Rivera",
+  "contact": [
+   "+1 (555) 010-0199",
+   "sam.rivera@example.com",
+   "Toronto, ON",
+   "samrivera.example"
+  ],
+  "summary": "Operations professional and software engineering technologist with experience building AI, automation, and data-driven workflow solutions. Translates operational requirements into tested tools, integrations, and reporting capabilities used to reduce manual work and improve decisions.",
+  "skills": {
+   "section_title": "Skills",
+   "groups": [
+    {
+     "title": "AI & Automation",
+     "items": [
+      "AI agent workflows",
+      "LLM tool calling",
+      "Microsoft Power Automate",
+      "Workflow automation",
+      "Proofs of concept"
+     ]
+    },
+    {
+     "title": "Application & Cloud Development",
+     "items": [
+      "Python",
+      "FastAPI",
+      "JavaScript",
+      "TypeScript",
+      "AWS S3",
+      "Docker"
+     ]
+    },
+    {
+     "title": "Data & Delivery Methods",
+     "items": [
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Data analysis",
+      "API integrations",
+      "User acceptance testing",
+      "Process documentation"
+     ]
+    }
+   ]
+  },
+  "projects": {
+   "section_title": "Projects",
+   "items": [
+    {
+     "name": "Agentic AI Career Assistant",
+     "bullets": [
+      "Built an agentic AI career assistant with Python, FastAPI, LangGraph, and PostgreSQL to parse resumes, search jobs, and tailor applications.",
+      "Designed a multi-tool ReAct workflow with structured tool schemas, conversation memory, and workspace state injection.",
+      "Implemented a daily scheduled pipeline that filters target postings, evaluates fit, and stages tailored resumes for human review.",
+      "Added guardrails that report saved or updated data only after the corresponding backend tool call succeeds.",
+      "Built reliability safeguards including JSON repair retries, provider fallbacks, prompt caching, and detailed tool-call logging.",
+      "Developed a revision workflow using the original resume, job description, draft, and user feedback."
+     ]
+    },
+    {
+     "name": "Smart Logistics Routing and Delivery Management Platform",
+     "bullets": [
+      "Built a Python routing engine with Google OR-Tools that plans deliveries from real-time travel data instead of driver intuition.",
+      "Modeled routes around delivery windows, vehicle capacity, pickup-and-delivery dependencies, and service priorities.",
+      "Delivered 25.6% less fleet travel distance, 23.4% less drive time, and 38% fewer routes for the same volume.",
+      "Added proof-of-delivery photo capture to address disputed deliveries and repeat shipments in the driver application.",
+      "Created dispatcher tools for route planning, schedule adjustments, publishing, fleet utilization, and route-progress monitoring.",
+      "Integrated AWS S3 storage for delivery photos and notifications across the delivery lifecycle."
+     ]
+    },
+    {
+     "name": "Power Automate Workflow Automation - Excel to Microsoft Planner",
+     "bullets": [
+      "Replaced a manual Excel task workflow with a Power Automate pipeline that syncs tasks directly into Microsoft Planner.",
+      "Defined rules for task assignment, prioritization, due dates, and Planner bucket routing without manual intervention.",
+      "Built validation and synchronization logic to keep spreadsheet records and Planner tasks aligned, reducing duplicate work.",
+      "Documented workflow configuration and troubleshooting guidance for future maintenance and handoff."
+     ]
+    }
+   ]
+  },
+  "experience": [
+   {
+    "title": "Operations Coordinator",
+    "company": "Northgate Building Supplies",
+    "location": "",
+    "dates": "Oct 2024 - Feb 2026",
+    "bullets": [
+     "Automated recurring operational reporting, eliminating 45 minutes of daily manual compilation and delays caused by inconsistent source data.",
+     "Analyzed routing workflows for 3 drivers and roughly 40 daily deliveries, reducing fleet travel distance by 25.6%.",
+     "Built planning tools from stakeholder requirements through testing and feedback, prioritizing enhancements by operational impact and business value.",
+     "Designed a live operations dashboard that gave dispatch, warehouse, and management self-serve delivery status information.",
+     "Reconciled ERP inventory data against warehouse counts and delivery records to maintain accurate on-hand inventory.",
+     "Produced KPI dashboards and recurring reports covering transportation performance, fleet utilization, and delivery trends for operational decisions.",
+     "Coordinated user acceptance testing and rollout of new tools, communicating issues and status between operations staff and management.",
+     "Received incoming shipments in the ERP system, verifying item counts and details against purchase orders before updating inventory.",
+     "Documented business processes and workflow changes to support consistency and knowledge transfer across teams.",
+     "Maintained routing and scheduling data by coordinating updates between warehouse, logistics, and management teams.",
+     "Analyzed ERP inventory data to flag slow-moving or at-risk items for replenishment and warehouse planning decisions.",
+     "Resolved scheduling conflicts, delivery exceptions, and inventory discrepancies across dispatch, drivers, vendors, and management."
+    ]
+   },
+   {
+    "title": "Shift Supervisor",
+    "company": "Keystone Guard",
+    "location": "",
+    "dates": "Jun 2023 - Nov 2024",
+    "bullets": [
+     "Managed staffing coverage and safety-procedure compliance for a team of 5 across assigned sites.",
+     "Investigated operational incidents and adjusted schedules on short notice to keep service commitments on track.",
+     "Coordinated with operations, management, and field personnel to resolve scheduling and service issues during daily operations.",
+     "Monitored site operations and coordinated corrective actions to maintain contractual service levels."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "degree": "Software Engineering Technology - Artificial Intelligence",
+    "school": "Lakeshore College",
+    "location": "",
+    "dates": "Jan 2022 - Apr 2023"
+   },
+   {
+    "degree": "Bachelor of Computer Applications",
+    "school": "Westbrook University",
+    "location": "",
+    "dates": "Jul 2018 - Aug 2021"
+   }
+  ],
+  "certifications": [
+   "Google Data Analytics Professional Certificate",
+   "Data Engineering with AWS Nanodegree - Udacity",
+   "Retrieval Augmented Generation - DeepLearning.AI"
+  ],
+  "section_order": [
+   "summary",
+   "skills",
+   "projects",
+   "experience",
+   "education",
+   "certifications"
+  ]
+ }
+}
