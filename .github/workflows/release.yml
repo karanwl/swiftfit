@@ -73,6 +73,15 @@ jobs:
         working-directory: backend
         shell: bash
         run: |
+          if [ "${{ matrix.target }}" = "mac-intel" ]; then
+            # cryptography ships no Intel-Mac wheel since 49, so it is compiled
+            # here. Link OpenSSL statically: compiled against Homebrew's dynamic
+            # libssl.3.dylib, it collided with the libssl.3.dylib Python's own
+            # ssl module brings, and the built app died on import. The smoke
+            # test below is what caught it. No cache, so a dynamically linked
+            # build from an earlier run cannot be reused.
+            export OPENSSL_STATIC=1 OPENSSL_DIR="$(brew --prefix openssl@3)" UV_NO_CACHE=1
+          fi
           uv sync --frozen --no-dev --extra desktop
           uv run --no-dev --extra desktop --with pyinstaller \
             pyinstaller --noconfirm --distpath ../dist --workpath ../build ../packaging/swiftfit.spec
