@@ -25,6 +25,8 @@ import {
 import { RegisterFold } from "@/components/applications/register-controls";
 import { matchesQuery } from "@/components/applications/search-query";
 import { AddByLink } from "@/components/applications/add-by-link";
+import { AskYourAgent, tailorRequest } from "@/components/applications/ask-your-agent";
+import { agentDoesTheWork, useAiSettings } from "@/lib/ai-settings";
 
 
 
@@ -366,6 +368,12 @@ export default function ApplicationsPage() {
     setSelected(allSelected ? new Set() : new Set(selectableIds));
   };
 
+  // With no AI on SwiftFit's side, "Tailor N selected" hands the request to
+  // the person's agent instead of starting runs nobody can write.
+  const aiSettings = useAiSettings();
+  const agentWrites = agentDoesTheWork(aiSettings.data);
+  const [batchRequest, setBatchRequest] = useState<string | null>(null);
+
   const batchTailor = useMutation({
     mutationFn: () =>
       api<WorkspaceState & { failed?: { job_id: string; error?: string }[] }>(
@@ -518,7 +526,13 @@ export default function ApplicationsPage() {
                 variant="primary"
                 size="sm"
                 disabled={batchTailor.isPending}
-                onClick={() => batchTailor.mutate()}
+                onClick={() => {
+                  if (!agentWrites) return batchTailor.mutate();
+                  const jobs = selectable
+                    .filter((app) => selected.has(jobIdOf(app)))
+                    .map((app) => ({ id: jobIdOf(app), title: app.job?.title, company: app.job?.company }));
+                  setBatchRequest(tailorRequest(jobs));
+                }}
               >
                 {batchTailor.isPending
                   ? "Starting…"
@@ -532,6 +546,7 @@ export default function ApplicationsPage() {
         </div>
       )}
       </div>
+      {batchRequest && <AskYourAgent request={batchRequest} onClose={() => setBatchRequest(null)} />}
       {batchTailor.isError && (
         <Slip>{errorText(batchTailor.error, "Could not start tailoring.")}</Slip>
       )}
@@ -1371,6 +1386,11 @@ function RowActions({ app }: { app: Application }) {
   const jobId = app.job_id ?? job?.id ?? "";
   const status = String(app.status ?? "interested");
 
+  const aiSettings = useAiSettings();
+  const agentWrites = agentDoesTheWork(aiSettings.data);
+  const [asking, setAsking] = useState(false);
+  const startTailoring = () => (agentWrites ? setAsking(true) : tailor.mutate());
+
   const tailor = useMutation({
     mutationFn: async () => {
       const started = await api<WorkspaceState>(`/api/workspace/jobs/${jobId}/tailor`, {
@@ -1499,7 +1519,7 @@ function RowActions({ app }: { app: Application }) {
               variant="secondary"
               size="sm"
               className="w-8 px-0"
-              onClick={() => tailor.mutate()}
+              onClick={startTailoring}
               title="Tailor this resume again"
               aria-label="Tailor again"
             >
@@ -1511,7 +1531,7 @@ function RowActions({ app }: { app: Application }) {
             variant={untailorable ? "secondary" : leading}
             size="sm"
             className="w-[7.5rem]"
-            onClick={() => tailor.mutate()}
+            onClick={startTailoring}
             disabled={untailorable}
             title={
               untailorable
@@ -1523,6 +1543,13 @@ function RowActions({ app }: { app: Application }) {
           </Button>
         )}
       </div>
+
+      {asking && (
+        <AskYourAgent
+          request={tailorRequest([{ id: jobId, title: job?.title, company: job?.company }])}
+          onClose={() => setAsking(false)}
+        />
+      )}
 
       {untailorable && (
         <span className="text-micro text-ink-3">No job description saved yet.</span>

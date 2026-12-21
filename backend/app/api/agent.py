@@ -304,7 +304,13 @@ def start_external_run(
     """Opt-in MCP executor: no worker claim or backend model call."""
     from app.services.career_tools import start_agent_tailoring_for_job
     from app.services.integrations import external_tailoring
+    from app.services.metering.pricing import ai_ready
 
+    if payload.allow_backend_fallback and not ai_ready():
+        raise HTTPException(
+            status_code=409,
+            detail="SwiftFit has no AI provider of its own to fall back to. Start again without allow_backend_fallback.",
+        )
     result = start_agent_tailoring_for_job(
         db, user, payload.job_id, merged_llm_config(db, user.id, {}),
         allow_backend_fallback=payload.allow_backend_fallback,

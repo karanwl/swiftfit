@@ -2,10 +2,13 @@
 
 SwiftFit is one program: a Python server that serves both the API and the UI on one local port, with its data in a SQLite file.
 
+It is built so the model work can live outside it. SwiftFit owns the data, the order of the tailoring steps, the checks, the page fitting and the rendering. The writing comes either from the person's own agent, calling SwiftFit's tools over MCP or HTTP, or from a provider SwiftFit calls itself.
+
 ```
 browser ──► http://localhost:8000 ──► FastAPI (backend/app/main.py)
                                         ├─ /api/*        JSON API
-                                        ├─ /mcp, OAuth   assistant connector
+                                        ├─ /mcp, OAuth   assistant connector (MCP agents)
+                                        ├─ /api/v1       the same tools over HTTP (API keys)
                                         ├─ /*            the built UI (frontend/out)
                                         └─ in-process worker ──► your AI provider
                                      SQLite: <data folder>/swiftfit.db
@@ -31,7 +34,8 @@ browser ──► http://localhost:8000 ──► FastAPI (backend/app/main.py)
 
 ## AI providers
 
-- **`app/api/ai_settings.py`**: Settings → AI provider. Stores the chosen provider, its key (encrypted, `app/core/secrets.py`), a local server's address, and a fast and a strong model.
+- **Who does the model work** is the `ai_mode` setting: `agent` or `provider` (`app/services/runtime_config.py`). Connecting an agent sets `agent` when nothing else is set up. In agent mode nothing on the server calls a model; the paths that would (reading pasted resume text, the Tailor button) point to the agent instead.
+- **`app/api/ai_settings.py`**: Settings → AI. Stores the chosen provider, its key (encrypted, `app/core/secrets.py`), a local server's address, and a fast and a strong model.
 - **`app/services/metering/pricing.py`**: `route_for(task)` decides which provider and model a task uses: a per-task override, then the saved choice, then any configured key with a sensible default model. `ai_ready()` says whether anything is reachable.
 - **`app/services/llm.py`**: the provider clients (Anthropic, OpenAI and OpenAI-compatible APIs). `require_ai_ready()` refuses model work up front when nothing is configured, so a run never fails halfway for lack of a key.
 - `app/api/admin_panel.py` keeps the detailed per-task routing table for anyone who wants it.
@@ -48,6 +52,8 @@ browser ──► http://localhost:8000 ──► FastAPI (backend/app/main.py)
 - **`app/api/assistant_mcp.py`** is the MCP server mounted at `/mcp`. Its tools call the app's own API in-process.
 - **`app/api/connect.py`** and **`app/services/integrations/assistant_oauth.py`** implement OAuth with dynamic client registration and the browser consent page (`frontend/app/(session)/connect/assistant`).
 - **`app/services/integrations/external_tailoring.py`** runs tailoring where the assistant writes each stage itself.
+- **`app/api/agent_api.py`** is the HTTP tool API at `/api/v1`. It runs the MCP server's own registered tools, through the same permission check, as the owner of an API key (`app/services/integrations/agent_api_keys.py`; only key hashes are stored). There is no second implementation of any tool. See [agent-api.md](agent-api.md).
+- **`POST /api/workspace/resume/structured`** (`save_structured_resume`) stores a resume the agent has already structured, so getting a resume in needs no server-side model.
 
 ## Frontend
 

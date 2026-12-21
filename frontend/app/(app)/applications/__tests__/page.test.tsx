@@ -259,6 +259,24 @@ describe("Applications page", () => {
     );
   });
 
+  it("hands the request to the person's agent when SwiftFit has no AI of its own", async () => {
+    api.mockImplementation((path: string) =>
+      path === "/api/settings/ai"
+        ? Promise.resolve({ mode: "agent", ready: false, providers: [], choice: {} })
+        : Promise.resolve({ applications: [application()] }),
+    );
+    show();
+
+    fireEvent.click(await screen.findByRole("button", { name: "Tailor resume" }));
+
+    expect(
+      await screen.findByText("Tailor my resume in SwiftFit for Senior Data Analyst at Northwind (job_id j1)."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy request" })).toBeInTheDocument();
+    // Nothing was started on SwiftFit's side: there is no model to write it.
+    expect(api).not.toHaveBeenCalledWith("/api/workspace/jobs/j1/tailor", expect.anything());
+  });
+
   it("shows a run started before this page loaded as still in flight", async () => {
     // run_status comes from the server precisely so a reload mid-run does not
     // offer to start a second one.

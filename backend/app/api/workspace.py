@@ -30,6 +30,7 @@ from app.services.applications.tailoring import (
     save_external_job_link,
 )
 from app.services.resumes.normalized_storage import (
+    current_resume_document,
     load_base_resume,
     restore_resume_snapshot,
     save_base_resume,
@@ -434,6 +435,47 @@ def upload_base_resume(
     logger.info("base_resume.uploaded user_id=%s chars=%s", user.id, len(text))
     status = onboarding.onboarding_status(db, user)
     return {**result, "onboarding": status}
+
+
+@router.post("/resume/structured")
+def save_structured_base_resume(
+    payload: BaseResumePayload,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    """A base resume the caller has already read into SwiftFit's document shape.
+
+    THE NO-KEY DOOR. `/resume/upload` and `/onboarding/resume` ask a model to
+    read pasted text, which needs an AI provider. An agent connected over MCP or
+    the HTTP tool API is itself a model, so it reads the resume and sends the
+    structure here; SwiftFit only validates and stores it. Replaces any
+    existing resume, behind the same one-step undo as an upload.
+    """
+
+    from app.services.resumes.tailoring.rendering.rendering import normalize_resume_for_latex
+
+    resume = normalize_resume_for_latex(payload.resume or {})
+    if not str(resume.get("name") or "").strip():
+        raise HTTPException(status_code=422, detail="The resume needs the person's name.")
+    if not resume.get("experience") and not resume.get("education"):
+        raise HTTPException(
+            status_code=422,
+            detail="The resume needs at least one role under experience or one entry under education.",
+        )
+    if current_resume_document(db, user.id) is not None:
+        snapshot_resume(db, user.id, "uploaded a new resume")
+    result = save_base_resume(db, user.id, resume, payload.layout or None, create=True)
+    profile = db.get(CareerProfile, user.id)
+    if not profile:
+        profile = CareerProfile(user_id=user.id)
+        db.add(profile)
+    profile.resume_parsed_at = datetime.now(timezone.utc)
+    db.commit()
+    logger.info(
+        "base_resume.structured_saved user_id=%s roles=%s",
+        user.id, len(resume.get("experience") or []),
+    )
+    return {**result, "onboarding": onboarding.onboarding_status(db, user)}
 
 
 @router.post("/resume/undo")

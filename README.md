@@ -1,10 +1,13 @@
 # SwiftFit
 
-SwiftFit writes a tailored resume for each job you apply to, using only facts from your own resume, and keeps track of your applications. It runs on your own computer. You bring the AI: your own API key from a provider, or a model running on your machine.
+SwiftFit writes a tailored resume for each job you apply to, using only facts from your own resume, and keeps track of your applications. It runs on your own computer.
 
-- **Your data stays with you.** Everything is kept in one folder on your computer. Nothing is sent anywhere except the calls to the AI provider you choose.
-- **No account and no subscription.** Open it and use it.
-- **Works with your AI assistant.** Claude and other assistants can connect to it over MCP to save jobs and tailor resumes from the chat.
+**SwiftFit is the engine, and the AI is yours.** SwiftFit stores your resume, jobs and applications, orders the tailoring steps, checks every claim against your resume, fits the page, and renders the PDF and Word files. The writing comes from whichever AI you bring:
+
+- **Your AI agent, no key needed.** Claude Code, Claude Desktop, ChatGPT, Cursor or any MCP app connects over MCP. Any other agent or script, such as an OpenAI or LangChain agent or n8n, uses the [HTTP tool API](docs/agent-api.md) with an API key from Settings.
+- **Or an AI provider.** Your own key from Anthropic, OpenAI, OpenRouter, DeepSeek, Groq or DeepInfra, or a model on your machine (Ollama, LM Studio). SwiftFit then writes resumes itself from the Tailor button.
+
+Everything stays in one folder on your computer. There's no account and no subscription.
 
 **Download:** [macOS (Apple silicon)](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-mac-arm64.dmg) · [macOS (Intel)](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-mac-intel.dmg) · [Windows](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-Setup.exe) · [Linux](https://github.com/karanwl/swiftfit/releases/latest/download/SwiftFit-x86_64.AppImage)
 
@@ -52,13 +55,15 @@ cd backend && uv run swiftfit
 
 ## First run
 
-1. **Choose where the AI runs.** Pick a provider (Anthropic, OpenAI, OpenRouter, DeepSeek, Groq or DeepInfra) and paste your API key, or choose **Local model** and give the address of an OpenAI-compatible server such as Ollama (`http://localhost:11434/v1`) or LM Studio (`http://localhost:1234/v1`). Press **Check it works**.
-2. **Add your resume.** Upload it or paste it. Every tailored resume is written from it.
+1. **Choose who does the AI work.**
+   - **My AI agent:** connect it (see [Connect your AI agent](#connect-your-ai-agent)). Nothing else to set up.
+   - **An AI provider:** pick one and paste your API key, or choose **Local model** and give the address of an OpenAI-compatible server such as Ollama (`http://localhost:11434/v1`) or LM Studio (`http://localhost:1234/v1`). Press **Check it works**.
+2. **Add your resume.** With a provider, upload or paste it. With an agent, attach it in your agent and say "Add my resume to SwiftFit"; the page moves on when it arrives. Every tailored resume is written from it.
 3. **Choose a length.** One page, two pages, or let SwiftFit decide.
 
-Then add jobs on the **Applications** page by pasting a link or the job description, and press **Tailor resume**. Download the result as a PDF or a Word file.
+Then add jobs on the **Applications** page by pasting a link or the job description, and press **Tailor resume**. With a provider, SwiftFit writes it. With an agent, the button gives you a request to paste into your agent, which names the job. Either way the row shows "Writing" while it works. Download the result as a PDF or a Word file.
 
-AI calls cost whatever your provider charges. A local model costs nothing to run, but small models write noticeably weaker resumes.
+A provider costs whatever it charges. A local model costs nothing to run, but small models write noticeably weaker resumes. With your own agent, the writing is part of whatever plan you already pay for.
 
 ## Your data
 
@@ -79,15 +84,29 @@ It holds `swiftfit.db` (your resume, jobs, applications and tailored resumes), `
 
 Keep backups private: they contain your resume and the key that unlocks your saved API keys.
 
-## Connect an AI assistant
+## Connect your AI agent
 
-SwiftFit is an MCP server at `http://localhost:8000/mcp`. With Claude Code:
+Every agent gets the same 30 tools: set up the resume, review it with you, save jobs, tailor (either through SwiftFit's checked stages or by writing it under your own instructions), edit, download, and track applications.
+
+**Over MCP** (Claude Code, Claude Desktop, ChatGPT, Cursor, Codex, and other MCP apps). SwiftFit is an MCP server at `http://localhost:8000/mcp`. With Claude Code:
 
 ```sh
 claude mcp add --transport http swiftfit http://localhost:8000/mcp
 ```
 
-Other assistants: add a custom connector with that address. SwiftFit opens a page in your browser asking you to allow the connection. Manage or disconnect assistants in Settings → AI assistants. See [the connector guide](backend/app/api/assistant-connector-guide.txt) for details.
+In other apps, add a custom connector with that address. SwiftFit opens a page in your browser asking you to allow the connection. See [the connector guide](backend/app/api/assistant-connector-guide.txt).
+
+**Over HTTP** (any other agent, script or automation). Create a key in **Settings → AI assistants → API keys**, then:
+
+```sh
+curl http://localhost:8000/api/v1/tools?format=openai          # tool definitions for function calling
+curl -X POST http://localhost:8000/api/v1/tools/get_account \
+  -H "Authorization: Bearer sfk_..." -H "Content-Type: application/json" -d '{}'
+```
+
+`format=anthropic` and `format=mcp` work too, and `GET /api/v1/instructions` returns the operating instructions to give your model. See [docs/agent-api.md](docs/agent-api.md) for a complete Python example.
+
+Manage or disconnect agents and keys in Settings → AI assistants. Connecting an agent when no provider is set up switches SwiftFit to agent mode.
 
 ## Security
 

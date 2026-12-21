@@ -93,7 +93,13 @@ def approve_request(
     user: User = Depends(require_bearer_user),
     db: Session = Depends(get_db),
 ) -> dict:
-    return {"redirect_url": _consent(assistant_oauth.approve_request, db, request_id, user)}
+    redirect = _consent(assistant_oauth.approve_request, db, request_id, user)
+    from app.services import runtime_config
+
+    if runtime_config.adopt_agent_mode(db, updated_by=user.email or ""):
+        db.commit()
+        runtime_config.reset_cache()
+    return {"redirect_url": redirect}
 
 
 @router.post("/assistant/requests/{request_id}/deny", dependencies=[Depends(require_connector)])

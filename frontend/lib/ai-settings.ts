@@ -3,9 +3,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 
-/* SETTINGS → AI PROVIDER. SwiftFit has no key of its own: every model call
-   goes to the provider chosen here, on the person's own account or on a model
-   running on their own machine. Saved keys are never sent back. */
+/* SETTINGS → AI. Who does the model work: the person's own AI agent (over MCP
+   or the HTTP tool API, no key needed), or a provider SwiftFit calls with the
+   person's own key or local model. Saved keys are never sent back. */
+
+/** "agent": the person's agent does the model work. "provider": SwiftFit calls
+ *  one. "": not chosen yet. */
+export type AiMode = "agent" | "provider" | "";
 
 export interface AiProvider {
   id: string;
@@ -19,6 +23,7 @@ export interface AiProvider {
 }
 
 export interface AiSettings {
+  mode: AiMode;
   ready: boolean;
   active: { provider: string; strong_model: string; fast_model: string } | null;
   choice: { provider: string; fast_model: string; strong_model: string };
@@ -61,6 +66,25 @@ export function useSaveAiSettings() {
       void queryClient.invalidateQueries({ queryKey: ["onboarding"] });
     },
   });
+}
+
+export function useSetAiMode() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (mode: Exclude<AiMode, "">) =>
+      api<AiSettings>("/api/settings/ai/mode", { method: "PUT", body: { mode } }),
+    onSuccess: (next) => {
+      queryClient.setQueryData(AI_SETTINGS_KEY, next);
+      void queryClient.invalidateQueries({ queryKey: ["onboarding"] });
+    },
+  });
+}
+
+/** True when the person's own agent, not SwiftFit, does the model work. */
+export function agentDoesTheWork(settings: AiSettings | undefined): boolean {
+  // Only a definite answer: while loading (or on an error) the button keeps
+  // its normal behaviour, and the server's 409 still explains itself.
+  return settings?.ready === false;
 }
 
 export function useTestAiSettings() {

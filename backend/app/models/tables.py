@@ -223,7 +223,7 @@ from app.models.applications import Application
 
 
 
-from app.models.integrations import AssistantClient, AssistantToken
+from app.models.integrations import AgentApiKey, AssistantClient, AssistantToken
 
 
 

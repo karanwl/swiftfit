@@ -32,10 +32,11 @@ def onboarding_status(db: Session, user: User) -> dict[str, Any]:
     has_shape = resume_shape.is_chosen(resume_shape.load(db, user.id))
 
     from app.services.metering.pricing import ai_ready
+    from app.services.runtime_config import ai_mode
 
     steps = [
         # FIRST, because reading the resume is itself a model call.
-        {"id": "ai", "complete": ai_ready()},
+        {"id": "ai", "complete": ai_ready() or ai_mode() == "agent"},
         {"id": "resume", "complete": has_resume},
         {"id": "resume_shape", "complete": has_shape},
     ]

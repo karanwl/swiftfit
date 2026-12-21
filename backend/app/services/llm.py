@@ -1268,7 +1268,10 @@ def _first_real_key(*candidates: Any) -> Any:
     return None
 
 
-AI_NOT_READY = "Set up an AI provider first: Settings → AI provider."
+AI_NOT_READY = (
+    "SwiftFit has no AI provider of its own set up. Ask your connected AI agent to do this, "
+    "or add a provider in Settings → AI."
+)
 
 
 def require_ai_ready(config: dict[str, Any] | None, task: str = "resume_tailoring") -> None:

@@ -92,3 +92,30 @@ class AssistantToken(Base):
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class AgentApiKey(Base):
+    """A key an agent uses to call SwiftFit's HTTP tool API (`/api/v1`).
+
+    THE SAME TOOLS AS THE MCP CONNECTOR, FOR AGENTS THAT DO NOT SPEAK MCP: a
+    script, an OpenAI or LangChain agent, n8n. The person creates a key in
+    Settings and pastes it into their agent; it acts as them with the tool
+    permissions chosen at creation.
+
+    ONLY THE SHA-256 OF THE KEY IS STORED. The key itself is shown once, at
+    creation; `prefix` (its first characters) is what Settings shows so the
+    person can tell keys apart.
+    """
+
+    __tablename__ = "agent_api_keys"
+    __table_args__ = (UniqueConstraint("token_hash", name="uq_agent_api_keys_hash"),)
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(120), nullable=False)
+    prefix: Mapped[str] = mapped_column(String(24), nullable=False)
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    permissions: Mapped[list] = mapped_column(json_document(), default=list, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

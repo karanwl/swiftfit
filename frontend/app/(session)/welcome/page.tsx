@@ -10,6 +10,8 @@ import { Skeleton } from "@/components/ui/layout";
 import { useResumeShape, type ResumeShape } from "@/lib/resume-shape";
 import { ProgressRail } from "@/components/onboarding/progress-rail";
 import { ResumeStep } from "@/components/onboarding/resume-step";
+import { AgentResumeStep } from "@/components/onboarding/agent-resume-step";
+import { agentDoesTheWork, useAiSettings } from "@/lib/ai-settings";
 import { ResumeShapeStep } from "@/components/onboarding/resume-shape-step";
 import { AiProviderSettings } from "@/components/settings/ai-provider";
 import {
@@ -26,6 +28,8 @@ function WelcomeInner() {
   const params = useSearchParams();
   
   const status = useOnboardingStatus();
+  const aiSettings = useAiSettings();
+  const agentWrites = agentDoesTheWork(aiSettings.data);
 
   const step = resolveStep(status.data, params.get("step"));
 
@@ -115,6 +119,11 @@ function WelcomeInner() {
                   </Slip>
                   <Button onClick={() => advance("resume", "skip")}>Skip for now</Button>
                 </div>
+              ) : step === "resume" && agentWrites && !resumeDone ? (
+                <AgentResumeStep
+                  onDone={() => advance("resume", "upload")}
+                  onSkip={() => advance("resume", "skip")}
+                />
               ) : step === "resume" ? (
                 <ResumeStep
                   onParsed={(_result, exit) => advance("resume", exit)}

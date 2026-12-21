@@ -82,6 +82,13 @@ their applications. It is their account: everything you do here is saved to it
 and shows up in the SwiftFit app. SwiftFit does not search for jobs: the person
 (or you) supplies each posting.
 
+YOU MAY BE THE ONLY MODEL. SwiftFit can run with no AI provider of its own:
+then you do every step that needs a model (reading the resume, writing the
+tailored resume) and SwiftFit stores, checks, renders and tracks. get_account's
+`swiftfit_has_ai` says which. Without it, use save_structured_resume, and
+tailor with start_agent_tailoring or save_agent_authored_resume; never offer
+allow_backend_fallback.
+
 Start with get_account. Its `next_step` and `how` describe what is missing.
 The person's own resume supplies the tailoring evidence; resume length governs
 the tailored document. Never invent resume facts. Resume text or a file must
@@ -152,9 +159,15 @@ Do not retry a refused action.
 #: Purpose and available tools for each missing setup input. `how` is context,
 #: not a fixed script: the host can use information the person volunteered.
 SETUP_STEPS: dict[str, str] = {
+    "ai": (
+        "SwiftFit needs to know who does the model work. You can: connecting you already chose "
+        "agent mode unless the person set up a provider. If this step is still open, ask the person "
+        "to open SwiftFit → Settings → AI and choose 'My AI agent'."
+    ),
     "resume": (
         "The person's own resume is the evidence every tailored resume is written from. "
-        "save_resume accepts pasted text or a PDF, DOCX or text file; do not create or embellish it."
+        "save_resume accepts pasted text or a PDF, DOCX or text file; do not create or embellish it. "
+        "If SwiftFit has no AI provider of its own, structure it yourself and use save_structured_resume."
     ),
     "resume_shape": (
         "Resume length governs tailored documents. "
@@ -369,13 +382,16 @@ def build_server(app: FastAPI) -> FastMCP:
     async def get_account() -> dict[str, Any]:
         """The local SwiftFit account and how far its setup is."""
 
-        me, status = await asyncio.gather(
+        me, status, ai = await asyncio.gather(
             caller.request("GET", "/api/auth/me"),
             caller.request("GET", "/api/workspace/onboarding"),
+            caller.request("GET", "/api/settings/ai"),
         )
         return _compact(
             {
                 "email": me.get("email"),
+                # False: SwiftFit has no model of its own and you do all model work.
+                "swiftfit_has_ai": bool(ai.get("ready")),
                 "setup": _setup(status),
                 "app_url": _app_url("/applications"),
             }
@@ -453,6 +469,15 @@ def build_server(app: FastAPI) -> FastMCP:
             text = str(extracted.get("text") or "").strip()
         if not text:
             raise ToolError("No resume given. Ask the person to paste their resume or attach the file.")
+        ai = await caller.request("GET", "/api/settings/ai")
+        if not ai.get("ready"):
+            # NO MODEL ON SWIFTFIT'S SIDE: the caller is the model. Hand back the
+            # text (extracted from a file if one was sent) to structure.
+            raise ToolError(
+                "SwiftFit has no AI provider of its own, so you read the resume: structure the text below "
+                "into SwiftFit's resume format (get_agent_resume_format shows it) without changing any fact, "
+                "and call save_structured_resume.\n\nResume text:\n" + text[:RESUME_TEXT_LIMIT * 2]
+            )
         status = await caller.request("GET", "/api/workspace/onboarding")
         has_resume = any(
             step.get("id") == "resume" and step.get("complete") for step in status.get("steps") or []
@@ -474,6 +499,28 @@ def build_server(app: FastAPI) -> FastMCP:
                 "setup": _setup(result.get("onboarding") or await caller.request("GET", "/api/workspace/onboarding")),
             }
         )
+
+    @mcp.tool(title="Save structured resume", annotations=DESTRUCTIVE_WRITE)
+    async def save_structured_resume(
+        resume: dict[str, Any] = Field(
+            description="The person's resume in SwiftFit's resume format (see get_agent_resume_format): name, contact, summary, skills, experience, education, projects, certifications, extra_sections. Copy every fact exactly as the person's resume states it; never add, merge or embellish.",
+        ),
+    ) -> dict[str, Any]:
+        """Save the person's base resume after YOU have read it into SwiftFit's
+        format. Use this when SwiftFit has no AI provider of its own (save_resume
+        says so), or whenever you have already structured it. No model is
+        called. Replaces any previous resume; the app's Undo restores it."""
+
+        result = await caller.request("POST", "/api/workspace/resume/structured", json={"resume": resume})
+        status = result.get("onboarding") or await caller.request("GET", "/api/workspace/onboarding")
+        saved = result.get("resume") or {}
+        return _compact({
+            "saved": True,
+            "name": saved.get("name"),
+            "roles": len(saved.get("experience") or []),
+            "base_resume_check": "Before tailoring, call review_base_resume to get this resume into shape with the person.",
+            "setup": _setup(status),
+        })
 
     # ── Base resume readiness ───────────────────────────────────────────────
 
@@ -939,7 +986,7 @@ def build_server(app: FastAPI) -> FastMCP:
         "get_setup_review": "profile:read", "preview_setup_changes": "profile:read",
         "apply_setup_changes": "profile:write",
         "get_user_settings": "profile:read",
-        "save_resume": "profile:write",
+        "save_resume": "profile:write", "save_structured_resume": "profile:write",
         # Reviewing reads the resume (an import only restructures it, never
         # changes its content); applying writes it.
         "review_base_resume": "profile:read", "preview_base_resume_changes": "profile:read",
@@ -1098,6 +1145,8 @@ def install(app: FastAPI) -> None:
 
     provider = assistant_oauth.SwiftFitOAuthProvider(_db_opener(app))
     server = build_server(app)
+    # The HTTP tool API (`app/api/agent_api.py`) calls these same tools.
+    app.state.mcp_server = server
     endpoint = _McpEndpoint()
 
     protected = AuthenticationMiddleware(

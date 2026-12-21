@@ -404,7 +404,7 @@ def test_the_server_introduces_itself_and_lists_its_tools(client, connector, reg
     assert "never invent resume facts" in instructions.lower()
     assert "ONE\nstep at a time" not in instructions
     assert "get_membership_link" not in instructions
-    assert set(assistant_mcp.SETUP_STEPS) == {"resume", "resume_shape"}
+    assert set(assistant_mcp.SETUP_STEPS) == {"ai", "resume", "resume_shape"}
     assert "multiple" in assistant_mcp.SETUP_STEPS["resume_shape"].lower()
     assert "offer get_membership_link" not in init["result"]["instructions"]
 

@@ -1,4 +1,9 @@
-"""Settings → AI provider: the person's own key, or their own local model.
+"""Settings → AI: who does the model work.
+
+TWO MODES. In "agent" mode the person's own AI agent (Claude Code, Claude
+Desktop, ChatGPT, a script using the HTTP tool API) does every model step
+through SwiftFit's tools, and SwiftFit needs no key at all. In "provider" mode
+SwiftFit calls a provider itself, with the person's own key or local model.
 
 SwiftFit ships with no key of its own. Every model call goes to the provider
 chosen here, paid for by (or running on) the person using it. This is the one
@@ -47,6 +52,10 @@ PROVIDER_IDS = tuple(p["id"] for p in PROVIDERS)
 LOCAL_BASE_URL_HINT = "http://localhost:11434/v1"
 
 
+class AiModePayload(BaseModel):
+    mode: str
+
+
 class AiChoicePayload(BaseModel):
     provider: str
     api_key: str | None = Field(default=None, description="Blank keeps the saved key.")
@@ -61,7 +70,9 @@ def _status(db: Session) -> dict[str, Any]:
     ready = pricing.ai_ready()
     provider, model = pricing.route_for("resume_tailoring")
     fast_provider, fast_model = pricing.route_for("resume_parsing")
+    mode = runtime_config.ai_mode() or ("provider" if ready else "")
     return {
+        "mode": mode,
         "ready": ready,
         "active": (
             {"provider": provider, "strong_model": model, "fast_model": fast_model if fast_provider == provider else ""}
@@ -135,12 +146,28 @@ def put_ai_settings(
         {"provider": provider, "fast_model": fast, "strong_model": strong},
         updated_by=user.email,
     )
+    runtime_config.write_setting(db, runtime_config.AI_MODE_KEY, "provider", updated_by=user.email)
     db.commit()
     # After the commit, not only inside `write_setting`: a reader that filled
     # the cache between the flush and the commit would otherwise hold the old
     # choice for the cache's lifetime.
     runtime_config.reset_cache()
     logger.info("ai_settings.saved provider=%s fast=%s strong=%s key_changed=%s", provider, fast, strong, bool(key))
+    return _status(db)
+
+
+@router.put("/mode")
+def put_ai_mode(payload: AiModePayload, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+    """Choose who does the model work. "agent" needs nothing else; "provider"
+    is set by saving a provider, so choosing it here only records the intent."""
+
+    mode = payload.mode.strip().lower()
+    if mode not in runtime_config.AI_MODES:
+        raise HTTPException(status_code=400, detail="Choose 'agent' or 'provider'.")
+    runtime_config.write_setting(db, runtime_config.AI_MODE_KEY, mode, updated_by=user.email)
+    db.commit()
+    runtime_config.reset_cache()
+    logger.info("ai_settings.mode mode=%s", mode)
     return _status(db)
 
 

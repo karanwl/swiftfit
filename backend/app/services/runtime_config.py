@@ -19,6 +19,11 @@ DEFAULT_ROUTE_KEY = "llm_default_route"
 #: The person's own pick in Settings → AI provider: one provider, a fast model
 #: for small jobs and a strong one for writing. {provider, fast_model, strong_model}
 AI_CHOICE_KEY = "ai_choice"
+#: "agent" when the person's own AI agent does the model work (over MCP or the
+#: HTTP tool API) and SwiftFit needs no key; "provider" when SwiftFit calls the
+#: provider in `ai_choice`. Unset on a fresh install.
+AI_MODE_KEY = "ai_mode"
+AI_MODES = ("agent", "provider")
 
 
 EMBEDDINGS_KEY_SLOT = "embeddings"
@@ -111,6 +116,28 @@ def ai_choice() -> dict[str, str] | None:
     if not provider or not (fast or strong):
         return None
     return {"provider": provider, "fast_model": fast or strong, "strong_model": strong}
+
+
+def ai_mode() -> str:
+    """The person's choice of who does the model work: "agent", "provider" or ""."""
+
+    mode = str(_load().get(AI_MODE_KEY) or "").strip().lower()
+    return mode if mode in AI_MODES else ""
+
+
+def adopt_agent_mode(db, *, updated_by: str) -> bool:
+    """Connecting an agent answers "who does the model work?" when nobody has.
+
+    Called when the person approves an MCP connection or creates an API key.
+    Leaves an explicit choice, or a working provider, alone. The caller commits.
+    """
+
+    from app.services.metering.pricing import ai_ready
+
+    if ai_mode() or ai_ready():
+        return False
+    write_setting(db, AI_MODE_KEY, "agent", updated_by=updated_by)
+    return True
 
 
 def default_reasoning_override() -> bool | None:

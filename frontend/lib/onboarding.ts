@@ -28,8 +28,8 @@ export interface OnboardingStatus {
 export const STEP_COPY: Record<StepId, { nav: string; title: string; why: string }> = {
   ai: {
     nav: "AI",
-    title: "Choose where the AI runs",
-    why: "SwiftFit has no key of its own. Use your own key from a provider, or a model running on this computer.",
+    title: "Choose who does the AI work",
+    why: "Connect the AI agent you already use, with no key needed, or give SwiftFit your own key or a local model.",
   },
   resume: {
     nav: "Resume",

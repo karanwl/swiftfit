@@ -9,6 +9,7 @@ vi.mock("@/lib/api", () => ({ api: (...args: unknown[]) => api(...args) }));
 
 function settings(over: Partial<AiSettings> = {}): AiSettings {
   return {
+    mode: "",
     ready: false,
     active: null,
     choice: { provider: "", fast_model: "", strong_model: "" },
@@ -39,10 +40,43 @@ function show(onSaved?: () => void) {
 
 afterEach(() => api.mockReset());
 
-describe("choosing where the AI runs", () => {
+async function pickProvider() {
+  fireEvent.click(await screen.findByRole("radio", { name: /an ai provider/i }));
+}
+
+describe("choosing who does the AI work", () => {
+  it("starts on the agent, which needs no key", async () => {
+    api.mockResolvedValueOnce(settings());
+    show();
+    expect(await screen.findByRole("radio", { name: /my ai agent/i })).toHaveAttribute("aria-checked", "true");
+    expect(screen.queryByLabelText(/api key/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/claude mcp add --transport http swiftfit/)).toBeInTheDocument();
+    expect(screen.getByText(/\/api\/v1/)).toBeInTheDocument();
+  });
+
+  it("records agent mode and moves on", async () => {
+    const onSaved = vi.fn();
+    api.mockResolvedValueOnce(settings()).mockResolvedValueOnce(settings({ mode: "agent" }));
+    show(onSaved);
+    fireEvent.click(await screen.findByRole("button", { name: /use my ai agent/i }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalled());
+    expect(api).toHaveBeenLastCalledWith("/api/settings/ai/mode", { method: "PUT", body: { mode: "agent" } });
+  });
+
+  it("opens on the provider form when a provider already works", async () => {
+    api.mockResolvedValueOnce(
+      settings({ ready: true, mode: "provider", active: { provider: "anthropic", strong_model: "claude-sonnet", fast_model: "" } }),
+    );
+    show();
+    expect(await screen.findByText(/in use: anthropic/i)).toBeInTheDocument();
+  });
+});
+
+describe("choosing a provider", () => {
   it("says plainly when nothing is set up, and will not save a hosted provider without a key", async () => {
     api.mockResolvedValueOnce(settings());
     show();
+    await pickProvider();
     expect(await screen.findByText(/no ai provider is set up yet/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
     expect(screen.getByRole("button", { name: /check it works/i })).toBeDisabled();
@@ -52,6 +86,7 @@ describe("choosing where the AI runs", () => {
     const onSaved = vi.fn();
     api.mockResolvedValueOnce(settings()).mockResolvedValueOnce(settings({ ready: true }));
     show(onSaved);
+    await pickProvider();
 
     fireEvent.change(await screen.findByLabelText(/api key/i), { target: { value: "sk-ant-test" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -66,6 +101,7 @@ describe("choosing where the AI runs", () => {
   it("asks a local model for its address and name, not for a key", async () => {
     api.mockResolvedValueOnce(settings()).mockResolvedValueOnce(settings({ ready: true }));
     show();
+    await pickProvider();
 
     fireEvent.change(await screen.findByLabelText("Provider"), { target: { value: "selfhost" } });
     expect(screen.queryByLabelText(/api key/i)).not.toBeInTheDocument();

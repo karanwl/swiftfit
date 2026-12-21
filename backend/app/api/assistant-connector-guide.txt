@@ -19,13 +19,17 @@ The host registers itself, opens SwiftFit's consent page in your browser, and yo
 ## What it can do
 
 - Account and setup: `get_account`, `get_setup_review`, `preview_setup_changes`, `apply_setup_changes`, `set_resume_length`, `get_user_settings`, `update_user_settings`.
-- Base resume: `save_resume`, `review_base_resume`, `preview_base_resume_changes`, `apply_base_resume_changes`. Reviews are deterministic checks; drafts are shown beside the original and nothing is saved without an approve, edit or reject decision for each change.
+- Base resume: `save_resume`, `save_structured_resume`, `review_base_resume`, `preview_base_resume_changes`, `apply_base_resume_changes`. Reviews are deterministic checks; drafts are shown beside the original and nothing is saved without an approve, edit or reject decision for each change.
 - Jobs and tailoring: `save_external_job`, `start_agent_tailoring`, the staged tailoring tools, `get_agent_resume_context` and `save_agent_authored_resume` for a resume the assistant writes itself, and `get_tailored_resume` for the PDF and DOCX.
 - Applications: `list_applications`, `update_application_stage`.
 
 SwiftFit does not search for jobs. You, or the assistant, bring each posting.
 
-Tailoring that SwiftFit runs itself uses the AI provider set in Settings → AI provider. Tailoring the assistant does through the staged tools runs on the assistant's own model.
+SwiftFit needs no AI key of its own. With none set up, the assistant does every model step: it reads the resume and saves it with `save_structured_resume`, and tailors through the staged tools or `save_agent_authored_resume`. `get_account` reports `swiftfit_has_ai`. If a provider is set up in Settings → AI, the app's own Tailor button uses it as well.
+
+## Agents that don't speak MCP
+
+The same tools are served over plain HTTP at `/api/v1` with an API key from Settings → AI assistants → API keys: `GET /api/v1/tools?format=openai` (or `anthropic`, `mcp`) for the definitions, `GET /api/v1/instructions` for the operating instructions, and `POST /api/v1/tools/<name>` with `Authorization: Bearer <key>` to call one. See docs/agent-api.md in the repository.
 
 ## Troubleshooting
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { ConnectedAssistantsSettings } from "@/components/settings/connected-assistants";
+import { AgentApiKeysSettings } from "@/components/settings/agent-api-keys";
 import { AiProviderSettings } from "@/components/settings/ai-provider";
 import { ResumeShapeSettings } from "@/components/settings/resume-shape";
 import { ResumeCard } from "@/components/settings/resume-card";
@@ -12,10 +13,10 @@ import styles from "./settings.module.css";
 
 
 const sections = [
-  { id: "ai", label: "AI provider", detail: "Keys and models" },
+  { id: "ai", label: "AI", detail: "Your agent or a provider" },
   { id: "profile", label: "Profile & resume", detail: "Your source information" },
   { id: "tailoring", label: "Tailoring", detail: "How resumes are written" },
-  { id: "assistants", label: "AI assistants", detail: "Claude and other agents" },
+  { id: "assistants", label: "AI assistants", detail: "MCP and API keys" },
   { id: "data", label: "Your data", detail: "Download everything" },
 ] as const;
 
@@ -61,7 +62,7 @@ export default function SettingsPage() {
           ))}
         </nav>
         <div className={styles.content}>
-          <SettingsGroup id="ai" title="AI provider" description="SwiftFit has no key of its own. It uses yours.">
+          <SettingsGroup id="ai" title="AI" description="Your own AI agent does the work, or SwiftFit uses your key.">
             <AiProviderSettings />
           </SettingsGroup>
 
@@ -76,8 +77,9 @@ export default function SettingsPage() {
             <TailoringPromptSettings />
           </SettingsGroup>
 
-          <SettingsGroup id="assistants" title="AI assistants" description="Let Claude or another agent work with your applications">
+          <SettingsGroup id="assistants" title="AI assistants" description="Connect Claude, ChatGPT or your own agent over MCP or the API">
             <ConnectedAssistantsSettings />
+            <AgentApiKeysSettings />
           </SettingsGroup>
 
           <SettingsGroup id="data" title="Your data" description="Take your job search with you">

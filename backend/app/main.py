@@ -20,7 +20,7 @@ from app.core.config import get_settings, validate_runtime_settings
 setup_logging()
 validate_runtime_settings()
 
-from app.api import admin_panel, agent, ai_settings, assistant_mcp, auth, connect, settings, user_health, workspace  # noqa: E402
+from app.api import admin_panel, agent, agent_api, ai_settings, assistant_mcp, auth, connect, settings, user_health, workspace  # noqa: E402
 from app.services.runs.scheduler import reap_stale_agent_runs, start_scheduler  # noqa: E402
 
 settings_obj = get_settings()
@@ -144,11 +144,13 @@ install_error_handlers(app)
 
 # `connect` and `assistant_mcp` are the assistant connector: SwiftFit as an MCP
 # server that Claude and other hosts connect to. `admin_panel` is where the AI
-# provider keys and model routing are configured.
-ROUTERS = (user_health, auth, settings, ai_settings, workspace, agent, connect, admin_panel)
+# provider keys and model routing are configured. `agent_api` is the same
+# tools over plain HTTP (`/api/v1`) for agents that do not speak MCP.
+ROUTERS = (user_health, auth, settings, ai_settings, workspace, agent, connect, admin_panel, agent_api)
 
 for _router_module in ROUTERS:
     app.include_router(_router_module.router)
+app.include_router(agent_api.keys_router)
 
 assistant_mcp.install(app)
 # Last: the UI answers only the GETs no API route claimed.
