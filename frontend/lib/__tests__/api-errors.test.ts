@@ -126,7 +126,7 @@ describe("ApiError from a failed request", () => {
     const { api, apiBlob } = await freshApi();
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(jsonResponse({ ok: true }, 200))
-      .mockResolvedValueOnce(new Response(new Blob(["pdf"]), { status: 200 }));
+      .mockResolvedValueOnce(new Response("pdf", { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
     await api("/api/workspace/resume", { method: "POST", body: { version: 1 } });
     await apiBlob("/api/workspace/resume/pdf", { method: "POST", body: { version: 1 } });
