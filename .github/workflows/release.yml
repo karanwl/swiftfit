@@ -8,7 +8,7 @@ name: Release
 # always get the newest build.
 #
 # Unsigned unless the signing secrets below are set. Unsigned builds work, but
-# macOS asks you to right-click > Open the first time and Windows SmartScreen
+# macOS blocks the first launch until you choose Privacy & Security > Open Anyway and Windows SmartScreen
 # asks you to choose More info > Run anyway. See README.md.
 on:
   push:

@@ -27,7 +27,8 @@ Open it. SwiftFit starts, opens in your browser, and puts an icon in your menu b
 
 **The first time, your computer may warn you.** Unless a release says it is signed, the installers are not signed with a paid developer certificate, so the operating system asks you to confirm:
 
-- **macOS:** right-click SwiftFit in Applications, choose **Open**, then **Open** again. You only do this once.
+- **macOS:** drag SwiftFit into Applications and open it. macOS says it "could not verify SwiftFit is free of malware"; click **Done**. Then open **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway** next to "SwiftFit was blocked", and confirm. Open SwiftFit again and choose **Open**. You only do this once.
+  If **Open Anyway** does not appear, run `xattr -dr com.apple.quarantine /Applications/SwiftFit.app` in Terminal, then open SwiftFit.
 - **Windows:** if SmartScreen appears, click **More info**, then **Run anyway**.
 - **Linux:** make the file executable (`chmod +x SwiftFit-*.AppImage`), then run it.
 
